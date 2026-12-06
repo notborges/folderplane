@@ -41,3 +41,7 @@ filecanvas.local*.yaml
 
 *.log
 .DS_Store
+
+# Website design working files.
+/.taste-skill/
+/.wrangler/

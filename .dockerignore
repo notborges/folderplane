@@ -29,3 +29,6 @@ filecanvas.yaml
 **/*.sqlite3-wal
 **/*.log
 **/.DS_Store
+site
+wrangler.jsonc
+.taste-skill

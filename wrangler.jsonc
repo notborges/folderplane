@@ -1,0 +1,14 @@
+// Deploys the project website (site/) to folderplane.mosi.sh as a static-assets-only Worker.
+// Run `wrangler deploy` from the repository root. The account comes from your wrangler login
+// or CLOUDFLARE_ACCOUNT_ID; forks need their own name and route.
+{
+  "name": "folderplane-site",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "folderplane.mosi.sh", "custom_domain": true }
+  ]
+}
