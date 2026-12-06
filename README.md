@@ -6,6 +6,11 @@ Folderplane is a self-hosted file manager. Arrange folders, documents, and media
 
 **AI assistance:** This project uses AI tools for code, design, tests, and documentation.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/workspace-dark.png">
+  <img src="docs/screenshots/workspace-light.png" alt="Folderplane workspace with folder thumbnails, image previews, a Markdown checklist, and a note arranged on a board." width="1536">
+</picture>
+
 ## Features
 
 - **Boards:** movable folder and file frames, notes, groups, pan and zoom, a minimap, and autosaved layouts.
@@ -16,6 +21,12 @@ Folderplane is a self-hosted file manager. Arrange folders, documents, and media
 - **Accounts:** private boards and transfer jobs, source-level read/write grants, optional authenticator MFA, recovery codes, session controls, and user administration.
 
 **Early alpha.** Start with disposable data; sources default to read-only. Uploads, sharing, and global search are planned. See [security and known limits](docs/security.md).
+
+Select a file and press **Space** to preview it with Quick Look.
+
+![Quick Look displaying a photo with file details and a thumbnail strip.](docs/screenshots/quick-look.png)
+
+Sample imagery: NASA and NASA/Goddard Space Flight Center. See [image credits](THIRD_PARTY_NOTICES.md#screenshot-imagery).
 
 ## Run locally
 

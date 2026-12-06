@@ -44,6 +44,15 @@ Read the exact files in each downloaded module directory, available through `GOT
 
 The Dockerfile adds Alpine packages and FFmpeg. Folderplane invokes FFmpeg as a separate process. FFmpeg licensing depends on the configured build and its libraries; review the [upstream licensing guidance](https://ffmpeg.org/legal.html) and the exact Alpine package before redistributing an image. Folderplane's own license does not relicense FFmpeg or container packages.
 
+## Screenshot imagery
+
+The README screenshots show a sample workspace with these NASA images:
+
+- [Blue Marble, AS17-148-22727](https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~orig.jpg), [Earthrise, AS08-14-2383](https://images-assets.nasa.gov/image/as08-14-2383/as08-14-2383~orig.jpg), and [Earth from lunar orbit, AS11-44-6552](https://images-assets.nasa.gov/image/as11-44-6552/as11-44-6552~orig.jpg): NASA.
+- [Great Barrier Reef](https://svs.gsfc.nasa.gov/2688/): NASA/Goddard Space Flight Center Scientific Visualization Studio. Blue Marble data courtesy of Reto Stockli (NASA/GSFC) and NASA's Earth Observatory.
+
+These images retain their own terms under the [NASA media usage guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). Their use in the sample workspace does not imply NASA endorsement of Folderplane.
+
 ## Maintaining this inventory
 
 For a dependency update, check the package's version, license files, bundled code, and notices. Update these tables with the lockfiles. For a binary or container release, collect the required texts from those packages and check that the artifact includes them. The Dockerfile does not package these texts.
