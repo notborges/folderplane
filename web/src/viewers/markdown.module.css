@@ -1,0 +1,133 @@
+/*
+ * Rendered Markdown: prose at a readable measure, in the app's own type.
+ * The measure is centred, so a wide frame frames the text rather than
+ * leaving it against the left edge.
+ */
+.page {
+  container-type: inline-size;
+}
+
+.markdown {
+  max-width: 72ch;
+  margin-inline: auto;
+  padding: 20px 24px 28px;
+  color: var(--text);
+  font-size: var(--text-prose);
+  line-height: var(--leading-relaxed);
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown :is(h1, h2, h3, h4, h5, h6) {
+  margin: 1.5em 0 0.5em;
+  line-height: var(--leading-tight);
+}
+
+.markdown h1 { font-size: 1.6em; }
+.markdown h2 { font-size: 1.3em; padding-bottom: 0.3em; border-bottom: 1px solid var(--line-soft); }
+.markdown h3 { font-size: 1.1em; }
+.markdown :is(h4, h5, h6) { font-size: 1em; color: var(--text-muted); }
+
+.markdown p,
+.markdown ul,
+.markdown ol,
+.markdown blockquote,
+.markdown pre {
+  margin: 0 0 0.9em;
+}
+
+.markdown ul,
+.markdown ol {
+  padding-left: 1.4em;
+}
+
+.markdown ul {
+  list-style: disc;
+}
+
+.markdown ol {
+  list-style: decimal;
+}
+
+.markdown li > :is(ul, ol) {
+  margin-bottom: 0;
+}
+
+.markdown li[data-task] {
+  list-style: none;
+  margin-left: -1.3em;
+}
+
+.markdown li[data-task] input {
+  margin: 0 0.5em 0 0;
+  vertical-align: -2px;
+}
+
+.markdown a {
+  color: var(--accent-text);
+  text-underline-offset: 2px;
+}
+
+.markdown code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-xs);
+  background: var(--field);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+.markdown pre {
+  padding: 12px 14px;
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  line-height: var(--leading-normal);
+}
+
+.markdown pre code {
+  padding: 0;
+  background: none;
+}
+
+.markdown blockquote {
+  padding: 0 0 0 1em;
+  border-left: 3px solid var(--line-strong);
+  color: var(--text-muted);
+}
+
+.markdown hr {
+  margin: 1.6em 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.markdown :global(.md-table) {
+  margin: 0 0 0.9em;
+  overflow-x: auto;
+}
+
+.markdown table {
+  border-collapse: collapse;
+  font-size: 0.94em;
+}
+
+.markdown :is(th, td) {
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.markdown th {
+  background: var(--surface-sunken);
+  font-weight: var(--weight-semibold);
+}
+
+/* Given room, the text reads larger, with more air around it. */
+@container (width >= 760px) {
+  .markdown {
+    padding: 40px 40px 56px;
+    font-size: var(--text-lg);
+  }
+}

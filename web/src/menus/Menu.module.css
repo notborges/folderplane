@@ -1,0 +1,93 @@
+/* Grows from the pointer; 5px in from its corners, so items round concentrically. */
+.menu {
+  composes: popover from "../ui/chrome.module.css";
+  composes: rise from "../ui/motion.module.css";
+  --rise-from: 0px;
+  --rise-scale: 0.9;
+  --rise-duration: var(--duration-spring-quick);
+  position: fixed;
+  z-index: var(--z-menu);
+  min-width: 220px;
+  max-width: 320px;
+  max-height: calc(100vh - 16px);
+  padding: 5px;
+  overflow-y: auto;
+  font-size: var(--text-md);
+  outline: none;
+}
+
+.item {
+  composes: row from "../ui/list.module.css";
+  min-height: 0;
+  height: var(--control-lg);
+  padding: 0 9px 0 7px;
+  color: var(--text);
+  user-select: none;
+}
+
+.item[aria-disabled="true"] {
+  color: var(--text-faint);
+}
+
+/* Menus follow the platform: the highlighted item is the accent. */
+.active {
+  background: var(--accent);
+  color: var(--accent-on);
+}
+
+.danger {
+  color: var(--danger);
+}
+
+.danger.active {
+  background: var(--danger);
+  color: var(--accent-on);
+}
+
+.icon {
+  composes: icon from "../ui/list.module.css";
+  width: 18px;
+  opacity: 0.85;
+}
+
+.text {
+  composes: label from "../ui/list.module.css";
+}
+
+/* Why an item is disabled. The label keeps its width; the reason is also the tooltip. */
+.hint {
+  composes: detail from "../ui/text.module.css";
+  flex: 1 1 0;
+  min-width: 48px;
+  text-align: right;
+}
+
+.text:has(+ .hint) {
+  flex: 0 1 auto;
+}
+
+.shortcut,
+.chevron {
+  margin-left: 16px;
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+}
+
+.active .shortcut,
+.active .chevron {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.separator {
+  height: 1px;
+  margin: 5px 6px;
+  background: var(--line-soft);
+}
+
+/* Lines up with the item labels, past the icon column. */
+.label {
+  composes: eyebrow from "../ui/text.module.css";
+  padding: 6px 8px 3px 30px;
+}

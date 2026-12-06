@@ -1,0 +1,872 @@
+
+.screen {
+  height: 100%;
+  overflow: auto;
+  background: var(--board);
+  user-select: text;
+}
+
+.center {
+  composes: screen;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+/* Signed out */
+
+.authColumn {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 360px);
+}
+
+.authColumn:has(> .card[data-wide]) {
+  width: min(100%, 440px);
+}
+
+.card {
+  composes: rise from "../ui/motion.module.css";
+  --rise-from: 8px;
+  --rise-scale: 0.98;
+  display: grid;
+  gap: 20px;
+  padding: 28px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-panel);
+}
+
+.mark {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+.card > .mark {
+  margin-bottom: -4px;
+}
+
+/* Text-only ways in: activation, recovery codes, another account. Ghost buttons hang 8px outside so their labels line up with the card. */
+.cardFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin: 0 -8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.cardFooter > .error {
+  flex-basis: calc(100% - 16px);
+  margin: 0 8px;
+}
+
+.footerNote {
+  padding: 0 8px;
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+}
+
+.connection {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  gap: 6px;
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+}
+
+.connection[data-encrypted="false"] svg {
+  color: var(--warning);
+}
+
+.connecting {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+/* Shared text */
+
+.intro {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.sectionTitle {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.subtitle {
+  max-width: 64ch;
+  color: var(--text-muted);
+  line-height: var(--leading-normal);
+}
+
+
+.hint {
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.empty {
+  padding: 4px 0;
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: var(--danger);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.error svg {
+  margin-top: 1px;
+}
+
+.pending {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+}
+
+.ring {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--text-muted);
+  border-radius: 50%;
+}
+
+.stack {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Forms */
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.fields {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.input {
+  width: 100%;
+  height: 36px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  font-size: var(--text-md);
+  transition: box-shadow var(--duration-fast);
+}
+
+.input:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.input:disabled {
+  opacity: 0.6;
+}
+
+.codeInput {
+  font-family: var(--font-mono);
+  letter-spacing: var(--tracking-wide);
+}
+
+
+.formActions,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.formActions[data-submit="end"] {
+  justify-content: flex-end;
+}
+
+.formActions[data-submit="block"] .submit,
+.card > .submit {
+  width: 100%;
+  height: 36px;
+  font-size: var(--text-md);
+}
+
+/* Two-factor setup */
+
+.setup {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.qr {
+  width: 148px;
+  height: 148px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-page);
+}
+
+.disclosure {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-size: var(--text-sm);
+}
+
+.disclosure summary {
+  color: var(--text-muted);
+}
+
+.disclosure summary:hover {
+  color: var(--text);
+}
+
+.code {
+  display: block;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.codes {
+  display: grid;
+  padding: 6px 0;
+  border-radius: var(--radius-md);
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+}
+
+.codes li {
+  display: flex;
+  gap: 12px;
+  padding: 5px 12px;
+  line-height: var(--leading-snug);
+}
+
+.codes code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: inherit;
+  user-select: text;
+}
+
+.codeIndex {
+  composes: numeric from "../ui/text.module.css";
+  flex: none;
+  width: 2ch;
+  color: var(--text-faint);
+  text-align: right;
+  user-select: none;
+}
+
+/* Signed in: the settings modal */
+
+/* Holds the account modal, its child dialogs and fresh-auth in stacking order, without a box of its own. */
+.layer {
+  display: contents;
+}
+
+/* Keep the window size stable between settings pages. */
+.modal {
+  width: min(760px, 100%);
+  height: min(640px, calc(100dvh - 32px));
+  max-height: none;
+  background: var(--surface);
+}
+
+.modalWide {
+  width: min(880px, 100%);
+}
+
+.settings {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: 216px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  padding: 14px 8px 8px;
+  overflow-y: auto;
+  border-right: 1px solid var(--line-soft);
+  background: var(--surface-sunken);
+}
+
+.whoami {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 2px;
+}
+
+.whoamiText {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.whoamiName {
+  composes: truncate from "../ui/text.module.css";
+  color: var(--text);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.whoamiRole {
+  composes: detail from "../ui/text.module.css";
+}
+
+.navGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.navTitle {
+  composes: eyebrow from "../ui/text.module.css";
+  display: flex;
+  align-items: center;
+  height: var(--control-md);
+  padding: 0 8px;
+}
+
+.navRow {
+  composes: row from "../ui/list.module.css";
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  transition: background-color var(--duration-fast), color var(--duration-fast);
+}
+
+.navRow:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.navRow[aria-current] {
+  background: var(--pressed);
+  color: var(--text);
+  font-weight: var(--weight-medium);
+}
+
+.navRow:disabled {
+  opacity: 0.5;
+}
+
+.navIcon {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.navRow[aria-current] .navIcon {
+  color: var(--accent-text);
+}
+
+.navLabel {
+  composes: label from "../ui/list.module.css";
+}
+
+.sidebarFooter {
+  display: grid;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Level with the page title; pages leave room for it on their right. */
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.pageSlot,
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.pageSlot[hidden] {
+  display: none;
+}
+
+.pageHeader {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 60px 16px 28px;
+}
+
+.pageTitle {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+.pageDescription {
+  max-width: 60ch;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+/* Hangs 8px left, so its label lines up with the title under it. */
+.back {
+  justify-self: start;
+  margin: -4px 0 4px -8px;
+}
+
+.titleMeta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.pageActions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.pageBody {
+  container-type: inline-size;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 0;
+  padding: 4px 28px 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  user-select: text;
+}
+
+
+.groupSection {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px;
+}
+
+.groupTitle {
+  composes: eyebrow from "../ui/text.module.css";
+}
+
+.group {
+  display: grid;
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.group > * + * {
+  border-top: 1px solid var(--line-soft);
+}
+
+.groupFooter {
+  padding: 0 4px;
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 14px;
+}
+
+.rowText {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rowTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  color: var(--text);
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.rowDescription {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.rowLink {
+  width: 100%;
+  text-align: left;
+  transition: background-color var(--duration-fast);
+}
+
+.rowLink:hover {
+  background: var(--hover);
+}
+
+.rowLink:first-child,
+.choice:first-child {
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+}
+
+.rowLink:last-child,
+.choice:last-child {
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+}
+
+.rowChevron {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.rowControls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.rowIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--field);
+  color: var(--text-muted);
+}
+
+.rowIcon[data-tone="warning"] {
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  color: var(--warning);
+}
+
+.rowPanel {
+  padding: 14px;
+}
+
+.fieldPair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+/* Narrow pages: controls drop under the text, aligned with it. */
+@container (width < 460px) {
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .rowText {
+    flex-basis: calc(100% - 44px);
+  }
+
+  .rowControls {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .row:has(> .rowIcon, > .initial) .rowControls {
+    padding-left: 44px;
+  }
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 14px;
+  text-align: left;
+  transition: background-color var(--duration-fast);
+}
+
+.choice + .choice {
+  border-top: 1px solid var(--line-soft);
+}
+
+.choice:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.choice:disabled {
+  opacity: 0.5;
+}
+
+.choiceMark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  color: var(--accent-on);
+}
+
+.choice[aria-checked="true"] .choiceMark {
+  background: var(--accent);
+  box-shadow: none;
+}
+
+.notice {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--warning) 7%, var(--surface-raised));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warning) 40%, transparent);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.badge[data-tone="success"] {
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  box-shadow: none;
+  color: var(--success);
+}
+
+.badge[data-tone="warning"] {
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  box-shadow: none;
+  color: var(--warning);
+}
+
+.initial {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  user-select: none;
+}
+
+.initial[data-size="lg"] {
+  width: 36px;
+  height: 36px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: var(--text-md);
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.time {
+  composes: numeric from "../ui/text.module.css";
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+/* Dialogs */
+
+.dialog {
+  width: min(420px, 100%);
+}
+
+.dialogWide {
+  width: min(520px, 100%);
+}
+
+.dialogBody {
+  display: grid;
+  gap: 18px;
+  min-height: 0;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.dialogTitle {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 24px 20px;
+  }
+
+  .setup {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+}
+
+/* Narrow windows: the sidebar becomes a strip of pages across the top. Signing out stays on Sessions. */
+@media (max-width: 680px) {
+  .settings {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .sidebar {
+    flex-direction: row;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 52px 8px 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-soft);
+    scrollbar-width: none;
+  }
+
+  .whoami,
+  .navTitle,
+  .sidebarFooter {
+    display: none;
+  }
+
+  .navGroup {
+    flex: none;
+    flex-direction: row;
+    gap: 2px;
+  }
+
+  .navRow {
+    width: auto;
+    flex: none;
+  }
+
+  .close {
+    top: 9px;
+    right: 10px;
+  }
+
+  .pageHeader {
+    padding: 16px 16px 12px;
+  }
+
+  .pageBody {
+    padding: 4px 16px 20px;
+  }
+}

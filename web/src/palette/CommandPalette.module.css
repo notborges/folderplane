@@ -1,0 +1,88 @@
+.field {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 14px 0 16px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--text-faint);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: var(--text-lg);
+  outline: none;
+}
+
+.field input::placeholder {
+  color: var(--text-faint);
+}
+
+.results {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding: 6px;
+  overflow-y: auto;
+}
+
+.section {
+  composes: eyebrow from "../ui/text.module.css";
+  padding: 10px 10px 4px;
+}
+
+div[role="presentation"]:first-child > .section {
+  padding-top: 4px;
+}
+
+/* 6px in from the palette's corners, so rows round concentrically inside it. */
+.item {
+  composes: row from "../ui/list.module.css";
+  gap: 10px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: calc(var(--radius-xl) - 6px);
+  transition: background-color var(--duration-fast);
+}
+
+/* The keyboard cursor, not a selection: neutral like the places panel. */
+.item[aria-selected="true"] {
+  background: var(--pressed);
+}
+
+.item[aria-selected="true"] .icon {
+  color: var(--text);
+}
+
+.icon {
+  composes: icon from "../ui/list.module.css";
+  width: 18px;
+  color: var(--text-muted);
+}
+
+.label {
+  composes: truncate from "../ui/text.module.css";
+  flex: none;
+  max-width: 60%;
+  font-size: var(--text-md);
+}
+
+.detail {
+  composes: detail from "../ui/text.module.css";
+  flex: 1;
+}
+
+.shortcut {
+  margin-left: auto;
+}
+
+.empty {
+  padding: 24px;
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+  text-align: center;
+}

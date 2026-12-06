@@ -1,0 +1,49 @@
+.icon {
+  --band: var(--type-other);
+}
+
+.paper {
+  fill: var(--paper);
+  /* White paper needs an edge on a light surface; one device pixel at any size. */
+  stroke: var(--paper-edge);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.fold {
+  fill: var(--paper-fold);
+}
+
+.band {
+  fill: var(--band);
+}
+
+.label {
+  fill: var(--on-media);
+  font-family: var(--font-sans);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+}
+
+.icon[data-category="image"] { --band: var(--type-image); }
+.icon[data-category="video"] { --band: var(--type-video); }
+.icon[data-category="audio"] { --band: var(--type-audio); }
+.icon[data-category="archive"] { --band: var(--type-archive); }
+.icon[data-category="code"] { --band: var(--type-code); }
+.icon[data-category="document"] { --band: var(--type-document); }
+.icon[data-category="spreadsheet"] { --band: var(--type-spreadsheet); }
+.icon[data-category="text"],
+.icon[data-category="link"] { --band: var(--type-text); }
+
+.folderBack {
+  fill: var(--type-folder-back);
+}
+
+.folderFront {
+  fill: var(--type-folder);
+}
+
+.folderShine {
+  fill: var(--on-media);
+  fill-opacity: 0.22;
+}

@@ -1,0 +1,284 @@
+.quickLook {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-quick-look);
+  outline: none;
+  container: object / size;
+}
+
+.veil {
+  composes: fadeIn from "../ui/motion.module.css";
+  position: absolute;
+  inset: 0;
+  background: var(--veil);
+  backdrop-filter: var(--veil-blur);
+}
+
+/* The header and strip are centred with margins, so their entrance can own transform. */
+.centered {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin-inline: auto;
+}
+
+
+/* The file icon sits as far from the capsule's end as from its top and bottom. */
+.header {
+  composes: centered;
+  composes: bar from "../ui/chrome.module.css";
+  composes: rise from "../ui/motion.module.css";
+  --rise-from: -10px;
+  --rise-scale: 1;
+  top: 16px;
+  gap: 8px;
+  padding: 0 4px 0 11px;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: var(--leading-tight);
+}
+
+.name {
+  composes: truncate from "../ui/text.module.css";
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.meta {
+  composes: detail from "../ui/text.module.css";
+}
+
+.position {
+  composes: numeric from "../ui/text.module.css";
+  flex: none;
+  margin-left: 6px;
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+}
+
+/* The open viewer's own tools (zoom, rotate, wrap) join the capsule. */
+.tools {
+  display: contents;
+}
+
+
+/* Flex, not grid: the content's height must resolve against the stage, not its own image. */
+.stage {
+  position: absolute;
+  inset: 78px 72px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.quickLook[data-strip] .stage {
+  bottom: 92px;
+}
+
+/* The info panel takes the right side, and the file fits in what's left. */
+.quickLook[data-info] .stage {
+  right: calc(var(--info-width) + 32px);
+}
+
+.content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  will-change: transform, opacity;
+}
+
+/* Photos and video float on the veil; documents and audio sit on a sheet. */
+.content[data-kind="document"],
+.content[data-kind="audio"] {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-menu);
+}
+
+.content[data-kind="document"] {
+  width: min(960px, 100%);
+}
+
+/* Large enough for the audio viewer's full player. */
+.content[data-kind="audio"] {
+  width: min(900px, 100%);
+  height: min(560px, 100%);
+}
+
+.step {
+  width: 100%;
+  height: 100%;
+}
+
+/* Stepping through files: the next one slides in from the side you moved towards. */
+.step[data-direction] {
+  animation: step var(--duration-spring-quick) var(--ease-spring) both;
+}
+
+.step[data-direction="previous"] {
+  --from: -18px;
+}
+
+@keyframes step {
+  from { opacity: 0; transform: translateX(var(--from, 18px)); }
+  50% { opacity: 1; }
+}
+
+.arrow {
+  composes: surface from "../ui/chrome.module.css";
+  --icon-button-size: 44px;
+  --icon-button-radius: var(--radius-pill);
+  position: absolute;
+  top: calc(50% - 22px);
+  z-index: 2;
+}
+
+.arrow[data-side="previous"] {
+  left: 16px;
+}
+
+.arrow[data-side="next"] {
+  right: 16px;
+}
+
+
+.quickLook {
+  --info-width: 272px;
+}
+
+.info {
+  composes: surface from "../ui/chrome.module.css";
+  composes: rise from "../ui/motion.module.css";
+  --rise-from: 0;
+  position: absolute;
+  top: 78px;
+  right: 16px;
+  z-index: 2;
+  width: var(--info-width);
+  max-height: calc(100% - 78px - 24px);
+  padding: 16px;
+  overflow-y: auto;
+  border-radius: var(--radius-lg);
+}
+
+.quickLook[data-strip] .info {
+  max-height: calc(100% - 78px - 92px);
+}
+
+
+.strip {
+  composes: centered;
+  composes: surface from "../ui/chrome.module.css";
+  composes: rise from "../ui/motion.module.css";
+  --rise-delay: var(--stagger);
+  bottom: 18px;
+  display: flex;
+  gap: 6px;
+  max-width: min(760px, calc(100% - 32px));
+  padding: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: var(--radius-lg);
+}
+
+/* 6px inside the strip, so their corners nest in its corners. */
+.stripItem {
+  flex: none;
+  width: 54px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 6px);
+  background: var(--surface-raised);
+  opacity: 0.5;
+  outline: 2px solid transparent;
+  outline-offset: 4px;
+  transition:
+    opacity var(--duration-normal),
+    transform var(--duration-spring) var(--ease-spring),
+    outline-offset var(--duration-spring) var(--ease-spring),
+    outline-color var(--duration-normal);
+}
+
+.stripItem:hover {
+  opacity: 0.85;
+}
+
+.stripItem[aria-current] {
+  opacity: 1;
+  outline-color: var(--text);
+  outline-offset: 2px;
+  transform: translateY(-1px);
+}
+
+
+.quickLook[data-closing] {
+  pointer-events: none;
+}
+
+.quickLook[data-closing] .veil {
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-out);
+}
+
+.quickLook[data-closing] :is(.header, .strip, .arrow, .info) {
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+@media (width < 640px) {
+  .stage {
+    inset: 72px 0 0;
+  }
+
+  .quickLook[data-strip] .stage {
+    bottom: 76px;
+  }
+
+  .content[data-kind] {
+    border-radius: 0;
+  }
+
+  /* A phone pinches to zoom and has no use for a second tab, so the capsule keeps room for the name. */
+  .arrow,
+  .position,
+  .meta,
+  .openInTab,
+  .tools [data-readout] {
+    display: none;
+  }
+
+  /* On a phone the panel covers the bottom of the file instead of narrowing it. */
+  .quickLook[data-info] .stage {
+    right: 0;
+  }
+
+  .info {
+    top: auto;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+    max-height: 45%;
+  }
+
+  .quickLook[data-strip] .info {
+    bottom: 76px;
+  }
+
+  .pin {
+    width: var(--chrome-control);
+    gap: 0;
+    padding: 0;
+    font-size: 0;
+  }
+}

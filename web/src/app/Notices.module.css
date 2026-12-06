@@ -1,0 +1,56 @@
+/* Sits at the top of the bottom-centre stack, above the player and dock. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.stack:empty {
+  display: none;
+}
+
+.notice {
+  composes: surface from "../ui/chrome.module.css";
+  composes: rise from "../ui/motion.module.css";
+  --rise-from: 14px;
+  --rise-scale: 0.94;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+/* With an action: the shared capsule bar, text 16px in and its controls 4px in. */
+.actionable {
+  composes: bar from "../ui/chrome.module.css";
+  composes: rise from "../ui/motion.module.css";
+  --rise-from: 14px;
+  --rise-scale: 0.94;
+  padding-left: 16px;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.message {
+  margin-right: 6px;
+}
+
+/* A warning dot before the message marks something that didn't happen. */
+.actionable[data-tone="warning"] .message::before {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--warning);
+  content: "";
+  vertical-align: 1px;
+}
+
+.action {
+  color: var(--accent-text);
+  font-weight: var(--weight-semibold);
+}

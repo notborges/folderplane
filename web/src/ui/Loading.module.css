@@ -1,0 +1,22 @@
+@layer foundation {
+  .loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    color: var(--text-faint);
+    font-size: var(--text-sm);
+  }
+
+  .ring {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--line-strong);
+    border-top-color: var(--text-muted);
+    border-radius: 50%;
+  }
+}

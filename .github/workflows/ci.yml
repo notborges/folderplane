@@ -1,0 +1,84 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server:
+    name: Server (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-26.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      GOTOOLCHAIN: local
+      FILECANVAS_REQUIRE_MEDIA_TOOLS: ${{ matrix.os == 'ubuntu-26.04' && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Install pinned media tools from Ubuntu's signed HTTPS archive
+        if: runner.os == 'Linux'
+        env:
+          FFMPEG_PACKAGE_VERSION: 7:8.0.1-3ubuntu2
+        shell: bash
+        run: |
+          # This runs only on the disposable CI runner; package maintainer scripts run.
+          sources="$RUNNER_TEMP/filecanvas-ubuntu.list"
+          printf '%s\n' \
+            'deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://archive.ubuntu.com/ubuntu resolute main universe' \
+            'deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://archive.ubuntu.com/ubuntu resolute-updates main universe' \
+            'deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://security.ubuntu.com/ubuntu resolute-security main universe' > "$sources"
+          apt_options=(-o "Dir::Etc::sourcelist=$sources" -o 'Dir::Etc::sourceparts=-')
+          sudo apt-get "${apt_options[@]}" update
+          sudo apt-get "${apt_options[@]}" install --yes --no-install-recommends "ffmpeg=$FFMPEG_PACKAGE_VERSION"
+          ffmpeg -version
+          ffprobe -version
+      - name: Download and verify pinned Go modules
+        run: |
+          go mod download
+          GOPROXY=off go mod verify
+      - name: Race tests, vet, formatting, and server build
+        run: make test check build
+      - name: Check reachable Go vulnerabilities
+        if: runner.os == 'Linux'
+        env:
+          GOBIN: ${{ runner.temp }}/folderplane-tools
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+          GOPROXY=off "$GOBIN/govulncheck" ./...
+
+  web:
+    name: Frontend
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: web/package.json
+      - name: Install pinned dependencies without lifecycle scripts
+        working-directory: web
+        run: bun install --frozen-lockfile --ignore-scripts
+      - name: Types, style policy, behavior tests, and production build
+        run: make web-check web-test web-build
+      - name: Check dependency advisories
+        working-directory: web
+        run: bun audit

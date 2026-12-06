@@ -1,0 +1,289 @@
+/*
+ * Design tokens: the only place raw values live. Components refer to these
+ * roles (tests/styles.test.ts enforces it). Dark is the default theme; the
+ * light theme overrides colour roles only.
+ *
+ * Surfaces are neutral (no hue) and separate by lightness and a faint edge
+ * rather than by borders. The accent marks selection and focus only; the
+ * primary action is the inverted (light on dark) button. Files bring their
+ * own colour.
+ */
+
+:root {
+  color-scheme: dark;
+
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --text-2xs: 10.5px;
+  --text-xs: 11.5px;
+  --text-sm: 12.5px;
+  --text-code: 12px;
+  --text-md: 13px;
+  --text-prose: 13.5px;
+  --text-lg: 15px;
+  --text-xl: 20px;
+  /* Lettering on document thumbnails: legible as texture, not as words. */
+  --text-miniature: 5px;
+  --text-miniature-lg: 7px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 650;
+
+  --leading-tight: 1.25;
+  --leading-snug: 1.4;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.6;
+
+  --tracking-tight: -0.011em;
+  --tracking-wide: 0.03em;
+
+
+  --radius-2xs: 2px;
+  --radius-xs: 5px;
+  --radius-sm: 7px;
+  --radius-md: 9px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  /*
+   * Floating chrome over the board: glass capsules. Bars are 40px with 32px
+   * controls 4px in, so controls are capsules too; panels keep rows 6px in.
+   */
+  --chrome-inset: 12px;
+  --chrome-gap: 8px;
+  --chrome-height: 40px;
+  --chrome-control: 32px;
+
+  /* Controls inside frames and panels, smallest first. */
+  --control-xs: 22px;
+  --control-sm: 24px;
+  --control-md: 26px;
+  --control-lg: 28px;
+  --row-height: 30px;
+
+
+  /* Inside the board's world layer, where objects stack 1, 2, 3… by recency. */
+  --z-above-objects: 100000;
+  /* Over the board. */
+  --z-navigator: 50;
+  --z-chrome: 60;
+  --z-places: 61;
+  --z-failure: 800;
+  --z-quick-look: 900;
+  --z-palette: 920;
+  --z-drag: 1000;
+  --z-menu: 2000;
+
+
+  /* Springs settle with a little overshoot; fades use the out-curve. */
+  --duration-press: 90ms;
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 320ms;
+  --duration-spring-quick: 400ms;
+  --duration-spring: 520ms;
+  --duration-spin: 800ms;
+  --duration-breathe: 1100ms;
+  --duration-idle: 1600ms;
+  /* Loading messages wait this long, so fast loads never flash them. */
+  --delay-reveal: 300ms;
+  /* Between items that animate in together. */
+  --stagger: 45ms;
+  --stagger-fine: 20ms;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.6, 1);
+  --ease-spring: linear(0, 0.012 0.6%, 0.05 1.3%, 0.2 2.8%, 0.42 4.6%, 0.63 6.5%, 0.79 8.5%, 0.9 10.6%, 0.97 12.8%, 1.015 15.2%, 1.035 17.8%, 1.04 20.5%, 1.032 24%, 1.015 29%, 1.003 35%, 0.998 43%, 1);
+  --press-scale: 0.94;
+
+
+  --board: #09090b;
+  --board-grid: rgb(255 255 255 / 0.055);
+  --surface: #111113;
+  --surface-raised: #1a1a1d;
+  --surface-sunken: #0d0d0f;
+  --surface-overlay: rgb(24 24 27 / 0.94);
+  --glass: rgb(22 22 25 / 0.66);
+  --glass-blur: blur(24px) saturate(1.6);
+  --field: rgb(255 255 255 / 0.055);
+  --hover: rgb(255 255 255 / 0.055);
+  --pressed: rgb(255 255 255 / 0.09);
+  /* Behind Quick Look, and behind the palette. */
+  --veil: rgb(4 4 6 / 0.66);
+  --veil-blur: blur(20px) saturate(1.2);
+  --scrim: rgb(4 4 6 / 0.42);
+  --scrim-blur: blur(3px);
+
+  --line-soft: rgb(255 255 255 / 0.05);
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.14);
+
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --text-faint: #6b6b74;
+
+  --primary: #f4f4f5;
+  --primary-hover: #ffffff;
+  --primary-on: #0b0b0d;
+
+  --accent: #3b8bff;
+  --accent-text: #6fa8ff;
+  --accent-on: #ffffff;
+  --accent-on-muted: color-mix(in srgb, var(--accent-on) 72%, transparent);
+  --accent-on-hover: color-mix(in srgb, var(--accent-on) 18%, transparent);
+  --selection: rgb(59 139 255 / 0.16);
+  --selection-line: rgb(59 139 255 / 0.6);
+  --focus-ring: rgb(59 139 255 / 0.8);
+
+  /* Alignment guides get a colour of their own, so they never read as selection. */
+  --guide: #ff4fa3;
+  /* Groups are a faint region behind objects, drawn from the text colour so both themes follow. */
+  --group-fill: color-mix(in srgb, var(--text) 3%, transparent);
+  --group-line: color-mix(in srgb, var(--text) 12%, transparent);
+
+  --danger: #ff6b5e;
+  --success: #30d158;
+  --warning: #ffb340;
+
+
+  --type-folder: #5aa2ff;
+  --type-folder-back: #2f6fd6;
+  --type-image: #3ecf8e;
+  --type-video: #b27cff;
+  --type-audio: #ff6fa8;
+  --type-archive: #d9a35b;
+  --type-code: #9fd35a;
+  --type-document: #ef5b4c;
+  --type-spreadsheet: #34c472;
+  --type-text: #9b9ba5;
+  --type-other: #7a7a84;
+  --paper: #e9e9ee;
+  --paper-fold: #b9b9c2;
+  --paper-edge: transparent;
+
+  /* Text and marks drawn over pictures, covers and coloured bands, in any theme. */
+  --on-media: #ffffff;
+  --on-media-muted: color-mix(in srgb, var(--on-media) 85%, transparent);
+  --media-badge: rgb(0 0 0 / 0.55);
+  /* Keeps small marks drawn over a picture visible on light frames. */
+  --media-mark-shadow: drop-shadow(0 0 1px rgb(0 0 0 / 0.5));
+  --media-icon-shadow: drop-shadow(0 1px 2px rgb(0 0 0 / 0.35));
+  --media-backdrop: #000000;
+  /* Behind a video player's controls and name, and under its subtitles. */
+  --media-shade: linear-gradient(transparent, rgb(0 0 0 / 0.5));
+  --media-shade-top: linear-gradient(rgb(0 0 0 / 0.5), transparent);
+  --media-caption: rgb(0 0 0 / 0.72);
+
+  /* Document pages as they'd print, in any theme; code reads light on dark. */
+  --page: #fbfbfa;
+  --page-ink: #26262b;
+  --page-dark: #17171a;
+  --page-dark-ink: #c9c9d1;
+
+  --syntax-comment: #6b6b74;
+  --syntax-string: #a5d6a7;
+  --syntax-number: #f5c37a;
+  --syntax-keyword: #ff8fa3;
+  --syntax-key: #8ec5ff;
+  --syntax-tag: #c4a7ff;
+  --syntax-punctuation: #7f8696;
+
+  --scrollbar: rgb(255 255 255 / 0.16);
+
+
+  --shadow-object: 0 0 0 1px var(--line), inset 0 1px 0 rgb(255 255 255 / 0.04), 0 10px 30px -6px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3);
+  --shadow-object-active: 0 18px 44px -8px rgb(0 0 0 / 0.65), 0 3px 10px rgb(0 0 0 / 0.35);
+  --shadow-panel: 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.07), 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 4px 12px rgb(0 0 0 / 0.3);
+  --shadow-menu: 0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.07), 0 20px 50px -10px rgb(0 0 0 / 0.7), 0 4px 14px rgb(0 0 0 / 0.35);
+  --shadow-primary: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 1px 2px rgb(0 0 0 / 0.4);
+  /* The pressed option of a segmented control. */
+  --shadow-raised: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 3px rgb(0 0 0 / 0.35), 0 0 0 1px var(--line);
+  /* A thumbnail lifted under the pointer. */
+  --shadow-lift: inset 0 0 0 1px var(--line), 0 10px 22px -10px rgb(0 0 0 / 0.7);
+  /* Pictures and covers shown large: they cast their own shadow. */
+  --shadow-media: 0 30px 80px -20px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --shadow-artwork: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 24px -8px rgb(0 0 0 / 0.7);
+  --shadow-print: 0 0 0 1px rgb(255 255 255 / 0.14), 0 4px 10px rgb(0 0 0 / 0.5);
+  --shadow-page: 0 0 0 1px rgb(0 0 0 / 0.06), 0 6px 18px -4px rgb(0 0 0 / 0.55);
+  --shadow-page-dark: 0 0 0 1px rgb(255 255 255 / 0.08), 0 6px 18px -4px rgb(0 0 0 / 0.6);
+  /* Small marks that sit on a surface: slider knobs, PDF pages. */
+  --shadow-knob: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --board: #f2f2f4;
+  --board-grid: rgb(0 0 0 / 0.07);
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f6f6f8;
+  --surface-overlay: rgb(255 255 255 / 0.96);
+  --glass: rgb(255 255 255 / 0.72);
+  --field: rgb(0 0 0 / 0.045);
+  --hover: rgb(0 0 0 / 0.045);
+  --pressed: rgb(0 0 0 / 0.075);
+  --veil: rgb(236 236 240 / 0.72);
+  --scrim: rgb(230 230 236 / 0.5);
+
+  --line-soft: rgb(0 0 0 / 0.05);
+  --line: rgb(0 0 0 / 0.08);
+  --line-strong: rgb(0 0 0 / 0.14);
+
+  --text: #18181b;
+  --text-muted: #5b5b63;
+  --text-faint: #8e8e96;
+
+  --primary: #18181b;
+  --primary-hover: #000000;
+  --primary-on: #ffffff;
+
+  --accent: #1f74ff;
+  --accent-text: #0a63f0;
+  --accent-on: #ffffff;
+  --selection: rgb(31 116 255 / 0.12);
+  --selection-line: rgb(31 116 255 / 0.55);
+  --focus-ring: rgb(31 116 255 / 0.7);
+
+  --guide: #e0217f;
+
+  --danger: #e5484d;
+  --success: #1fa855;
+  --warning: #d98200;
+
+  --type-folder: #4a95ff;
+  --type-folder-back: #2d72e0;
+  --type-image: #12a26a;
+  --type-video: #8a4dff;
+  --type-audio: #e5397f;
+  --type-archive: #b97a2a;
+  --type-code: #5f9e1c;
+  --type-document: #e0442f;
+  --type-spreadsheet: #17a058;
+  --type-text: #7b7b85;
+  --type-other: #8e8e96;
+  --paper: #ffffff;
+  --paper-fold: #d4d4da;
+  --paper-edge: rgb(0 0 0 / 0.2);
+
+  --syntax-comment: #8e8e96;
+  --syntax-string: #2f7d32;
+  --syntax-number: #b05a00;
+  --syntax-keyword: #c8174f;
+  --syntax-key: #0a63f0;
+  --syntax-tag: #7a3fd6;
+  --syntax-punctuation: #7b7b85;
+
+  --scrollbar: rgb(0 0 0 / 0.22);
+
+  --shadow-object: 0 0 0 1px var(--line), 0 10px 28px -8px rgb(20 20 30 / 0.14), 0 1px 3px rgb(20 20 30 / 0.08);
+  --shadow-object-active: 0 18px 44px -10px rgb(20 20 30 / 0.22), 0 2px 8px rgb(20 20 30 / 0.1);
+  --shadow-panel: 0 0 0 1px rgb(0 0 0 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.8), 0 12px 32px -8px rgb(20 20 30 / 0.18), 0 2px 6px rgb(20 20 30 / 0.08);
+  --shadow-menu: 0 0 0 1px rgb(0 0 0 / 0.08), 0 18px 44px -10px rgb(20 20 30 / 0.25), 0 3px 10px rgb(20 20 30 / 0.1);
+  --shadow-primary: inset 0 1px 0 rgb(255 255 255 / 0.15), 0 1px 2px rgb(0 0 0 / 0.3);
+}

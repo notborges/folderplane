@@ -1,0 +1,62 @@
+# Folderplane configuration example.
+#
+# Copy this file to filecanvas.local.yaml (gitignored) and run with --config.
+# Relative paths resolve against the directory
+# containing the config file. Unknown keys are rejected.
+
+listen: 127.0.0.1:8080
+
+# App state: the SQLite database and the thumbnail cache. It must not be
+# inside a source, and no source may be inside it.
+dataDir: ./.filecanvas-data
+
+# Hostnames the server answers to (no ports). This reduces DNS-rebinding
+# exposure; it is not authentication.
+allowedHosts: [localhost, 127.0.0.1, "::1"]
+
+# Local HTTP is the default. Network HTTP requires mode: http and an exact
+# http:// origin. HTTPS uses mode: https, an https:// origin and certificate/key.
+# A local HTTPS proxy uses mode: proxy, its public https:// origin, and explicit
+# trustedProxies CIDRs. Plaintext proxy backends default to loopback.
+# A private-network HTTP backend needs an explicit allowHTTPBackend: true;
+# this leaves that hop unencrypted. See docs/development.md.
+transport:
+  mode: local
+
+# Defaults to dataDir/auth.key. Bootstrap creates this private 32-byte file;
+# back it up separately from the database. Do not copy its contents here.
+# authKeyFile: /private/path/to/auth.key
+
+# The background worker walks every source on this interval, notices new,
+# changed and removed files, and prepares their thumbnails, video posters and
+# storyboards, and details before anyone opens them. Network shares don't
+# report changes made elsewhere, so the walk is how they're noticed.
+index:
+  enabled: true
+  interval: 1h # at least 1m
+
+sources:
+  # id: lowercase letters, digits and hyphens; used in API URLs.
+  - id: library
+    name: Library
+    path: ./examples/library
+
+  - id: documents
+    name: Documents
+    path: /absolute/path/to/Documents
+    readOnly: true # the default; false allows file operations, including copies and Trash
+
+  # With requireMount, the source is reported unavailable unless an empty
+  # .filecanvas-source file exists at its root. This keeps an unmounted share's
+  # empty mountpoint from being served in its place.
+  - id: nas-media
+    name: NAS media
+    path: /absolute/path/to/mounted/share
+    requireMount: true
+
+  # disabled keeps a source configured but turns it off. Boards that show it
+  # say so instead of reporting its files as missing.
+  - id: archive
+    name: Archive
+    path: /absolute/path/to/archive
+    disabled: true

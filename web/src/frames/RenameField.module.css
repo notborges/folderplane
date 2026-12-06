@@ -1,0 +1,79 @@
+.wrap {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.wrap[data-variant="grid"] {
+  flex: none;
+  width: 100%;
+}
+
+/* Sits exactly where the name was: the row's text, ringed in focus blue. */
+.field {
+  display: block;
+  width: 100%;
+  height: 22px;
+  margin-left: -5px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  outline: none;
+  background: var(--surface-raised);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-md);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.wrap[data-variant="grid"] .field {
+  margin-left: 0;
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.field::selection {
+  background: var(--selection-line);
+  color: var(--accent-on);
+}
+
+.field[aria-invalid] {
+  box-shadow: 0 0 0 2px var(--danger);
+}
+
+.field:disabled {
+  opacity: 0.6;
+}
+
+/* Why the name can't be used, just under the field. */
+.problem {
+  composes: plate from "../ui/chrome.module.css";
+  position: absolute;
+  top: calc(100% + 6px);
+  left: -5px;
+  z-index: 2;
+  padding: 5px 9px;
+  color: var(--text);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.wrap[data-variant="grid"] .problem {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.problem::before {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--danger);
+  content: "";
+  vertical-align: 1px;
+}

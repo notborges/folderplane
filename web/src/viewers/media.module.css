@@ -1,0 +1,69 @@
+/* Images and video sit on a darker stage so their edges read clearly. */
+.stage {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--surface-sunken);
+}
+
+/* In Quick Look the picture floats on the veil, lifted by its own shadow. */
+.stage[data-focused] {
+  background: transparent;
+}
+
+.image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  object-fit: contain;
+}
+
+
+/* The picture is sized, not scaled, so its corners and shadow stay crisp at any zoom. */
+.zoomStage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.zoomImage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  max-width: none;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-media);
+  transform: translate(-50%, -50%);
+  cursor: zoom-in;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Until its size is known the picture fits by itself. */
+.zoomImage:not([data-sized]) {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.zoomStage[data-animated] .zoomImage {
+  transition:
+    width var(--duration-spring) var(--ease-spring),
+    height var(--duration-spring) var(--ease-spring),
+    transform var(--duration-spring) var(--ease-spring);
+}
+
+.zoomStage[data-zoomed],
+.zoomStage[data-zoomed] .zoomImage {
+  cursor: grab;
+}
+
+.zoomStage[data-dragging],
+.zoomStage[data-dragging] .zoomImage {
+  cursor: grabbing;
+}

@@ -1,0 +1,61 @@
+/* A size container, so a zoomed-out headline can be capped to the frame it sits in. */
+.frame {
+  height: 100%;
+  container-type: size;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+}
+
+.icon {
+  color: var(--text-faint);
+}
+
+.message[data-problem="missing"] .icon,
+.message[data-problem="unknownSource"] .icon {
+  color: var(--warning);
+}
+
+.title {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+/* Zoomed out, the headline is sized for the screen but never outgrows its frame. */
+.message[data-compact] {
+  gap: calc(6px / var(--zoom));
+}
+
+.message[data-compact] .icon {
+  width: min(calc(24px / var(--zoom)), 20cqh);
+  height: min(calc(24px / var(--zoom)), 20cqh);
+}
+
+.message[data-compact] .title {
+  max-width: 100%;
+  font-size: min(calc(var(--text-lg) / var(--zoom)), 9cqw, 14cqh);
+}
+
+.detail {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}

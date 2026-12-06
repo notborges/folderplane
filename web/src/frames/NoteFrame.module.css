@@ -1,0 +1,27 @@
+.text {
+  width: 100%;
+  height: 100%;
+  padding: 14px 16px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-prose);
+  line-height: var(--leading-relaxed);
+  outline: none;
+  resize: none;
+}
+
+.text::placeholder {
+  color: var(--text-faint);
+}
+
+.preview {
+  height: 100%;
+  padding: 14px 16px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: calc(var(--text-prose) / max(var(--zoom), 0.5));
+  line-height: var(--leading-snug);
+  white-space: pre-wrap;
+}

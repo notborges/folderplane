@@ -1,0 +1,30 @@
+/* Text helpers to compose, so the same few rules aren't rewritten everywhere. */
+
+@layer foundation {
+  /* One line, cut with an ellipsis. min-width lets it shrink inside flex rows. */
+  .truncate {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Digits of equal width, so counts and times don't jitter as they change. */
+  .numeric {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The small heading over a group: "Sources", "Boards", a palette section. */
+  .eyebrow {
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+  }
+
+  /* Secondary detail beside a name: a location, a size, a count. */
+  .detail {
+    composes: truncate;
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+  }
+}

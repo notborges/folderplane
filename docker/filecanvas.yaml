@@ -1,0 +1,17 @@
+# Configuration used by compose.yaml. Paths are inside the container.
+
+# The container must listen on its own interfaces to be reachable through
+# Docker's port mapping. compose.yaml publishes the port on the host's
+# loopback address only. The explicit HTTP mode still requires accounts.
+listen: 0.0.0.0:8080
+transport:
+  mode: http
+  origin: http://localhost:8080
+
+dataDir: /var/lib/filecanvas
+allowedHosts: [localhost, 127.0.0.1, "::1"]
+
+sources:
+  - id: library
+    name: Library
+    path: /sources/library

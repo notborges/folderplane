@@ -1,0 +1,44 @@
+@layer foundation {
+  /* The glass surface shared by everything that floats over the board. */
+  .surface {
+    border-radius: var(--radius-xl);
+    background: var(--glass);
+    box-shadow: var(--shadow-panel);
+    backdrop-filter: var(--glass-blur);
+  }
+
+  /* A one-row capsule of controls, 4px in on every side, so the controls are capsules too. */
+  .bar {
+    composes: surface;
+    --icon-button-size: var(--chrome-control);
+    --icon-button-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: var(--chrome-height);
+    padding: 0 4px;
+    border-radius: var(--radius-pill);
+  }
+
+  /* Menus and the palette: glass lifted further off the board. */
+  .popover {
+    composes: surface;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-menu);
+  }
+
+  /* A small opaque card over busy content: floating tools, drag hints, counts. */
+  .plate {
+    border-radius: var(--radius-sm);
+    background: var(--surface-overlay);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .divider {
+    flex: none;
+    width: 1px;
+    height: 16px;
+    margin: 0 4px;
+    background: var(--line-strong);
+  }
+}

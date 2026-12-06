@@ -1,0 +1,24 @@
+services:
+  filecanvas:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./docker/filecanvas.yaml:/config/filecanvas.yaml:ro
+      - ./examples/library:/sources/library:ro
+      - filecanvas-data:/var/lib/filecanvas
+    read_only: true
+    user: "10001:10001"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # Threads count against this. A video storyboard runs one FFmpeg with
+    # sixteen inputs, about 40 threads, and a few can run at once.
+    pids_limit: 256
+    # Thumbnail decoding of a large photo can need a few hundred MiB.
+    mem_limit: 1g
+    restart: unless-stopped
+
+volumes:
+  filecanvas-data:

@@ -1,0 +1,73 @@
+.text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Source text: line numbers in their own column, so copying never includes them. */
+
+.source {
+  display: flex;
+  min-width: max-content;
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: var(--leading-relaxed);
+}
+
+.source[data-wrap] {
+  min-width: 0;
+}
+
+.gutter {
+  position: sticky;
+  left: 0;
+  flex: none;
+  margin: 0;
+  padding: 12px 10px 12px 14px;
+  border-right: 1px solid var(--line-soft);
+  background: var(--surface);
+  color: color-mix(in srgb, var(--text-faint) 70%, transparent);
+  text-align: right;
+  user-select: none;
+}
+
+.code {
+  margin: 0;
+  padding: 12px 16px;
+  color: var(--text);
+  tab-size: 4;
+}
+
+.source[data-wrap] .code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* One class per token kind from highlight.ts. */
+.comment { color: var(--syntax-comment); font-style: italic; }
+.string { color: var(--syntax-string); }
+.number { color: var(--syntax-number); }
+.keyword { color: var(--syntax-keyword); }
+.key { color: var(--syntax-key); }
+.tag { color: var(--syntax-tag); }
+.punctuation { color: var(--syntax-punctuation); }
+
+/* Progress through a large file, or why the rest isn't shown. */
+.more {
+  margin: 0;
+  padding: 10px 16px 16px;
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+}

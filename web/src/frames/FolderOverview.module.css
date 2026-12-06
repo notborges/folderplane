@@ -1,0 +1,88 @@
+.overview {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  padding: 16px;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  grid-auto-rows: 72px;
+  gap: 10px;
+}
+
+.tile {
+  display: flex;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+
+.more {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  color: var(--text-faint);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+}
+
+/* Counter-scaled so it stays legible however far out the board is zoomed. */
+.count {
+  composes: plate from "../ui/chrome.module.css";
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 3px 8px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  transform: scale(calc(1 / var(--zoom)));
+  transform-origin: bottom right;
+}
+
+.count:empty {
+  display: none;
+}
+
+.map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(6px / var(--zoom));
+  height: 100%;
+  padding: 8%;
+  background: color-mix(in oklch, var(--type-folder) 7%, var(--surface));
+  text-align: center;
+}
+
+.mapIcon {
+  flex: none;
+  width: min(calc(28px / var(--zoom)), 22cqh);
+  height: min(calc(28px / var(--zoom)), 22cqh);
+}
+
+.mapIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Map-level text is sized for the screen, not the world, but never outgrows its frame. */
+.mapTitle {
+  composes: truncate from "../ui/text.module.css";
+  flex: none;
+  max-width: 100%;
+  color: var(--text);
+  font-size: min(calc(var(--text-lg) / var(--zoom)), 18cqw, 16cqh);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.mapCount {
+  flex: none;
+  color: var(--text-muted);
+  font-size: min(calc(var(--text-code) / var(--zoom)), 12cqw);
+}

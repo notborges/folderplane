@@ -1,0 +1,156 @@
+.scrubber {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Elapsed and total time, beside a scrubber or a waveform. */
+.time {
+  composes: numeric from "../ui/text.module.css";
+  flex: none;
+  min-width: 34px;
+  color: var(--text-faint);
+  font-size: var(--text-2xs);
+  text-align: center;
+}
+
+/* A native range has a wide intrinsic size; without min-width it pushes the times out of the bar. */
+.range {
+  --progress: 0%;
+  flex: 1;
+  min-width: 0;
+  height: 16px;
+  margin: 0;
+  background: none;
+  appearance: none;
+}
+
+.range:disabled {
+  opacity: 0.5;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--radius-2xs);
+  background: linear-gradient(to right, var(--text) var(--progress), var(--line-strong) var(--progress));
+}
+
+.range::-moz-range-track {
+  height: 4px;
+  border-radius: var(--radius-2xs);
+  background: linear-gradient(to right, var(--text) var(--progress), var(--line-strong) var(--progress));
+}
+
+.range::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: var(--shadow-knob);
+  appearance: none;
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+
+.range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.range:hover::-webkit-slider-thumb,
+.range:focus-visible::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+.mini {
+  composes: bar from "../ui/chrome.module.css";
+  gap: 8px;
+  width: min(520px, calc(100vw - 2 * var(--chrome-inset)));
+  padding-left: 12px;
+}
+
+.miniTitle {
+  composes: truncate from "../ui/text.module.css";
+  flex: 0 1 140px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.miniButtons {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.miniScrubber {
+  flex: 1;
+  min-width: 120px;
+}
+
+@media (width < 560px) {
+  .miniScrubber {
+    display: none;
+  }
+
+  .miniTitle {
+    flex: 1;
+  }
+}
+
+/* Waveform scrubber */
+
+.waveform {
+  position: relative;
+  height: var(--waveform-height, 36px);
+}
+
+.bars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+}
+
+.bars i {
+  flex: 1;
+  height: 100%;
+  border-radius: var(--radius-2xs);
+  background: var(--line-strong);
+  transform-origin: center;
+  transition: transform var(--duration-spring) var(--ease-spring), background-color var(--duration-fast);
+}
+
+.bars i[data-played] {
+  background: var(--text);
+}
+
+/* Until the waveform is decoded the bars rest low and breathe. */
+.waveform:not([data-ready]) .bars i {
+  animation: rest var(--duration-idle) var(--ease-in-out) infinite;
+  animation-delay: calc(var(--i, 0) * var(--stagger-fine));
+}
+
+@keyframes rest {
+  50% { opacity: 0.5; }
+}
+
+.waveformInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+}
+
+.waveform:has(.waveformInput:focus-visible) {
+  border-radius: var(--radius-xs);
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}

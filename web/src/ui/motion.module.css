@@ -1,0 +1,49 @@
+/*
+ * Shared motion. Compose these instead of writing new keyframes; a component
+ * keeps its own keyframes only for movement nothing else makes.
+ */
+
+@layer foundation {
+  .fadeIn {
+    animation: fade-in var(--duration-slow) var(--ease-out) both;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+
+  /*
+   * Rises into place on the spring. Tune with --rise-from (vertical travel),
+   * --rise-scale and --rise-delay; the defaults suit a small card.
+   */
+  .rise {
+    animation: rise var(--rise-duration, var(--duration-spring)) var(--ease-spring) var(--rise-delay, 0ms) both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--rise-from, 12px)) scale(var(--rise-scale, 0.96));
+    }
+    35% {
+      opacity: 1;
+    }
+  }
+
+  /* Appears only if still there after a beat, so fast loads never flash it. */
+  .revealLater {
+    animation: reveal-later 1ms var(--delay-reveal) both;
+  }
+
+  @keyframes reveal-later {
+    from { visibility: hidden; }
+  }
+
+  .spin {
+    animation: spin var(--duration-spin) linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+}

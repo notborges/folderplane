@@ -1,0 +1,79 @@
+.sheet {
+  width: min(760px, 100%);
+  max-height: min(720px, 84vh);
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 14px 0 20px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.header h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+/* Balanced columns where there's room, so the whole sheet fits without scrolling. */
+.sections {
+  columns: 320px 2;
+  column-gap: 28px;
+  padding: 6px 20px 10px;
+  overflow-y: auto;
+}
+
+/* Padding, not margin: a column break would drop the margin and misalign the tops. */
+.section {
+  break-inside: avoid;
+  padding-top: 8px;
+}
+
+.title {
+  composes: eyebrow from "../ui/text.module.css";
+  margin: 0 0 4px;
+}
+
+.list {
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--row-height);
+}
+
+.action {
+  composes: truncate from "../ui/text.module.css";
+  color: var(--text-muted);
+}
+
+.keys {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+}
+
+.or {
+  margin: 0 3px;
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+}
+
+.note {
+  flex: none;
+  margin: 0;
+  padding: 10px 20px 14px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+}

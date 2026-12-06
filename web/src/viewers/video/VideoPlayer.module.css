@@ -1,0 +1,618 @@
+/*
+ * The video player. Its controls are the app's own floating glass (the bar,
+ * popover and surface from chrome.module.css), so they match every other
+ * capsule and follow the theme; only subtitles use the media tokens.
+ */
+
+/* Fills a frame; in Quick Look the player takes the picture's shape, so the controls sit on it rather than on the veil. */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  container-type: size;
+  background: var(--media-backdrop);
+}
+
+.stage[data-focused] {
+  background: transparent;
+}
+
+.player {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  color: var(--on-media);
+  background: var(--media-backdrop);
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stage[data-focused] .player {
+  width: min(100cqw, 100cqh * var(--ratio));
+  height: min(100cqh, 100cqw / var(--ratio));
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-media);
+}
+
+.stage .player[data-fullscreen] {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.player[data-idle] {
+  cursor: none;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  object-fit: contain;
+}
+
+
+.shade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: min(45%, 160px);
+  background: var(--media-shade);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.shade[data-shown] {
+  opacity: 1;
+}
+
+/* In full screen the name shows at the top with the controls, as the frame's tab or Quick Look's header would. */
+.title {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  padding: 20px 24px 56px;
+  background: var(--media-shade-top);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-slow) var(--ease-out);
+}
+
+.title[data-shown] {
+  opacity: 1;
+}
+
+/* "Resumed at 1:23 · Start over", over the top-left corner for a few seconds. */
+.resumed {
+  composes: plate from "../../ui/chrome.module.css";
+  composes: rise from "../../ui/motion.module.css";
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 2px 2px 10px;
+  color: var(--text);
+  font-size: var(--text-sm);
+}
+
+.player[data-fullscreen] .resumed {
+  top: 64px;
+  left: 24px;
+}
+
+.bigPlay {
+  composes: surface from "../../ui/chrome.module.css";
+  composes: fadeIn from "../../ui/motion.module.css";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  transition: transform var(--duration-spring) var(--ease-spring);
+}
+
+.bigPlay:hover {
+  transform: scale(1.06);
+}
+
+.bigPlay:active {
+  transform: scale(var(--press-scale));
+  transition-duration: var(--duration-press);
+}
+
+/* The triangle's weight sits left of its box; nudge it to look centred. */
+.bigPlay svg {
+  width: 26px;
+  height: 26px;
+  margin-left: 3px;
+}
+
+.spinner {
+  composes: spin from "../../ui/motion.module.css";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 3px solid var(--line-strong);
+  border-top-color: var(--text);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* What a key just did: "10 s" on the side it skipped to, a volume or a speed in the middle. */
+.flash {
+  composes: surface from "../../ui/chrome.module.css";
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--chrome-height);
+  margin-top: calc(var(--chrome-height) / -2);
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  animation: flash var(--duration-breathe) var(--ease-out) both;
+}
+
+.flash[data-side="start"] {
+  left: 10%;
+}
+
+.flash[data-side="end"] {
+  right: 10%;
+}
+
+.flash[data-side="middle"] {
+  top: 22%;
+  right: 0;
+  left: 0;
+  width: max-content;
+  margin-inline: auto;
+}
+
+@keyframes flash {
+  from { opacity: 0; transform: scale(0.9); }
+  15% { opacity: 1; transform: none; }
+  70% { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Subtitles: lines on dark bands, sized with the picture, lifted clear of the controls while they show. */
+.captions {
+  position: absolute;
+  right: 0;
+  bottom: 6%;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0 5%;
+  pointer-events: none;
+  transition: bottom var(--duration-slow) var(--ease-out);
+}
+
+.captions[data-raised] {
+  bottom: calc(var(--chrome-height) + 24px);
+}
+
+.captions span {
+  max-width: 100%;
+  padding: 0.08em 0.4em;
+  border-radius: var(--radius-xs);
+  background: var(--media-caption);
+  font-size: clamp(var(--text-sm), 4.6cqh, calc(var(--text-xl) * 1.8));
+  line-height: var(--leading-snug);
+  text-align: center;
+  white-space: pre-wrap;
+}
+
+
+.bar {
+  composes: bar from "../../ui/chrome.module.css";
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.bar[data-shown] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* Subtitles on: pressed, as a toggle in any other bar. */
+.control[aria-pressed="true"] {
+  background: var(--pressed);
+}
+
+.time,
+.timeButton {
+  flex: none;
+  padding: 0 6px;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.timeButton {
+  height: var(--control-md);
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+}
+
+.timeButton:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.volume {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+/* The level opens beside the speaker on hover, as on most players. */
+.volumeSlider {
+  width: 0;
+  height: var(--chrome-control);
+  margin: 0;
+  background: none;
+  opacity: 0;
+  cursor: pointer;
+  appearance: none;
+  transition:
+    width var(--duration-normal) var(--ease-out),
+    opacity var(--duration-normal) var(--ease-out),
+    margin var(--duration-normal) var(--ease-out);
+}
+
+.volume:hover .volumeSlider,
+.volume:focus-within .volumeSlider {
+  width: 64px;
+  margin: 0 8px 0 2px;
+  opacity: 1;
+}
+
+.volumeSlider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--text) var(--fill), var(--line-strong) var(--fill));
+}
+
+.volumeSlider::-moz-range-track {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, var(--text) var(--fill), var(--line-strong) var(--fill));
+}
+
+.volumeSlider::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--text);
+  box-shadow: var(--shadow-knob);
+  appearance: none;
+}
+
+.volumeSlider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--text);
+  box-shadow: var(--shadow-knob);
+}
+
+
+.seek {
+  position: relative;
+  flex: 1;
+  min-width: 40px;
+  height: var(--chrome-control);
+  margin: 0 6px;
+  outline: none;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.seek:focus-visible {
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
+
+.rail {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--line-strong);
+  transform: translateY(-50%);
+  transition: height var(--duration-fast) var(--ease-out);
+}
+
+.seek:hover .rail,
+.seek[data-scrubbing] .rail {
+  height: 6px;
+}
+
+.loaded,
+.hoverFill,
+.played {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.loaded {
+  width: var(--loaded, 0%);
+  background: var(--line-strong);
+}
+
+.hoverFill {
+  width: var(--hover, 0%);
+  background: var(--line-strong);
+  opacity: 0;
+}
+
+.hoverFill[data-shown] {
+  opacity: 1;
+}
+
+.played {
+  width: var(--played, 0%);
+  background: var(--text);
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  left: var(--played, 0%);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: var(--radius-pill);
+  background: var(--text);
+  box-shadow: var(--shadow-knob);
+  transform: scale(0.7);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.seek:hover .knob,
+.seek:focus-visible .knob,
+.seek[data-scrubbing] .knob {
+  transform: none;
+}
+
+/* The frame under the pointer and its time, above the bar and inside the player. */
+.peek {
+  position: absolute;
+  bottom: calc(100% + 18px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: clamp(120px, 28cqw, 220px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.peekFrame {
+  width: 100%;
+  border-radius: var(--radius-md);
+  background-color: var(--media-backdrop);
+  background-repeat: no-repeat;
+  box-shadow: var(--shadow-print);
+}
+
+.peekTime {
+  composes: surface from "../../ui/chrome.module.css";
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Rows are inset 6px in a 14px card, so their 7px corners stay concentric. */
+.menu {
+  composes: popover from "../../ui/chrome.module.css";
+  composes: rise from "../../ui/motion.module.css";
+  --rise-from: 6px;
+  position: absolute;
+  right: 8px;
+  bottom: calc(var(--chrome-height) + 16px);
+  width: 248px;
+  max-height: calc(100% - var(--chrome-height) - 28px);
+  overflow: auto;
+  padding: 6px;
+  color: var(--text);
+  font-size: var(--text-sm);
+  transform-origin: bottom right;
+}
+
+.menuRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-align: left;
+}
+
+.menuRow > svg:first-child {
+  flex: none;
+  color: var(--text-muted);
+}
+
+button.menuRow:hover:not(:disabled),
+button.menuRow:focus-visible {
+  outline: none;
+  background: var(--hover);
+}
+
+button.menuRow:disabled {
+  opacity: 0.55;
+}
+
+.menuLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menuValue {
+  flex: none;
+  max-width: 50%;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menuMore {
+  flex: none;
+  margin-right: -4px;
+  color: var(--text-muted);
+}
+
+.check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+.speeds {
+  display: flex;
+  gap: 2px;
+  padding: 0 4px 6px;
+}
+
+.speeds button {
+  flex: 1;
+  height: 26px;
+  border-radius: var(--radius-xs);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.speeds button:hover,
+.speeds button:focus-visible {
+  outline: none;
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* The chosen speed is inverted, like the one primary button on a surface. */
+.speeds button[aria-checked="true"] {
+  background: var(--primary);
+  box-shadow: var(--shadow-primary);
+  color: var(--primary-on);
+}
+
+.menuDivider {
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--line-strong);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 4px 10px;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+
+.narrowOnly {
+  display: none;
+}
+
+
+/* A narrow frame keeps play, time, the bar and ⋯; volume and full screen move into the menu. */
+@container (width < 440px) {
+  .volume,
+  .timeButton,
+  .bar [data-wide] {
+    display: none;
+  }
+
+  .narrowOnly {
+    display: block;
+  }
+}
+
+@container (width < 260px) {
+  .time {
+    display: none;
+  }
+}
+
+@container (width >= 720px) {
+  .bar {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+  }
+
+  .menu {
+    right: 16px;
+    bottom: calc(var(--chrome-height) + 24px);
+  }
+}

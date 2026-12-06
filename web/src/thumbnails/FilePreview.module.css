@@ -1,0 +1,260 @@
+.preview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.glyph {
+  display: grid;
+  height: 100%;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+}
+
+/* Glyphs in folder tiles grow with the frame's thumbnail size (EntryGrid sets the scale). */
+.glyph[data-variant="tile"] {
+  zoom: var(--thumb-scale, 1);
+}
+
+/* Photos and video frames fill the tile and fade in once decoded. */
+.media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-spring) var(--ease-out);
+}
+
+.media[data-loaded] {
+  opacity: 1;
+}
+
+.contain {
+  object-fit: contain;
+}
+
+/* Scrubbing a video: the frame under the pointer covers the thumbnail, and a line marks where it is. */
+.videoArea {
+  position: absolute;
+  inset: 0;
+  /* Sizes the storyboard frame against the tile. */
+  container-type: size;
+}
+
+/*
+ * One frame cut from the storyboard, a grid of frames in one picture: sized
+ * to the frame's own shape so it covers the tile like the poster does, and
+ * the picture moved so the frame at --column, --row shows.
+ */
+.storyFrame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh * var(--ratio));
+  aspect-ratio: var(--ratio);
+  translate: -50% -50%;
+  background-image: var(--sheet);
+  background-size: calc(var(--columns) * 100%) calc(var(--rows) * 100%);
+  background-position:
+    calc(var(--column) * 100% / (var(--columns) - 1))
+    calc(var(--row) * 100% / (var(--rows) - 1));
+}
+
+/* A pinned video zoomed out keeps its whole picture, as its thumbnail does. */
+.storyFrame.contain {
+  width: min(100cqw, 100cqh * var(--ratio));
+}
+
+/*
+ * Which of the few frames is showing, as short marks along the top, clear
+ * of the length badge. A faint shadow keeps them visible on light frames.
+ */
+.frameSteps {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  left: 8px;
+  display: flex;
+  gap: 3px;
+  filter: var(--media-mark-shadow);
+}
+
+.frameStep {
+  flex: 1;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--on-media) 40%, transparent);
+}
+
+.frameStep[data-current] {
+  background: var(--on-media);
+}
+
+/* A video's length, over its frame. */
+.badge {
+  composes: numeric from "../ui/text.module.css";
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--media-badge);
+  backdrop-filter: blur(8px);
+  color: var(--on-media);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+}
+
+.preview[data-variant="frame"] .badge {
+  right: 10px;
+  bottom: 10px;
+  height: 22px;
+  padding: 0 9px;
+  font-size: var(--text-xs);
+}
+
+.cover {
+  height: 100%;
+}
+
+/* Documents stand as a page inside the tile rather than being cropped. */
+.desk {
+  display: grid;
+  height: 100%;
+  padding: 10% 22% 0;
+  place-items: start center;
+}
+
+.preview[data-variant="frame"] .desk {
+  padding: 8% 14% 0;
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+  background: var(--page);
+  box-shadow: var(--shadow-page);
+  color: var(--page-ink);
+  transition: transform var(--duration-spring) var(--ease-spring);
+}
+
+.page[data-dark] {
+  background: var(--page-dark);
+  box-shadow: var(--shadow-page-dark);
+  color: var(--page-dark-ink);
+}
+
+.pageImage {
+  composes: fadeIn from "../ui/motion.module.css";
+  display: block;
+  width: 100%;
+}
+
+.pageBlank {
+  display: block;
+  height: 100%;
+}
+
+.snippet {
+  composes: fadeIn from "../ui/motion.module.css";
+  display: block;
+  padding: 9% 9% 0;
+  overflow: hidden;
+  font-size: var(--text-miniature);
+  line-height: var(--leading-normal);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.preview[data-variant="frame"] .snippet {
+  font-size: var(--text-miniature-lg);
+}
+
+.code {
+  font-family: var(--font-mono);
+  white-space: pre;
+}
+
+/* A folder's pictures, fanned like prints in front of the folder. */
+.stack {
+  position: relative;
+  display: grid;
+  height: 100%;
+  place-items: center;
+}
+
+/*
+ * A folder's prints carry a small folder in the corner, so it still reads as
+ * a folder. --inset places the glyph's ink, which starts 2.5/24 in from the
+ * left of its box and ends 4.5/24 short of the bottom; 8px keeps its corner
+ * concentric with the tile's 9px radius.
+ */
+.folderMark {
+  --mark: 20px;
+  --inset: 8px;
+  position: absolute;
+  left: calc(var(--inset) - var(--mark) * 2.5 / 24);
+  bottom: calc(var(--inset) - var(--mark) * 4.5 / 24);
+  z-index: 1;
+  display: flex;
+  filter: var(--media-icon-shadow);
+}
+
+.folderMark svg {
+  width: var(--mark);
+  height: var(--mark);
+}
+
+.folderMark[data-variant="tile"] {
+  zoom: var(--thumb-scale, 1);
+}
+
+.folderMark[data-variant="frame"] {
+  --mark: 28px;
+  --inset: 10px;
+}
+
+.folderMark[data-variant="overview"] {
+  --mark: 16px;
+}
+
+.print {
+  composes: fadeIn from "../ui/motion.module.css";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-xs);
+  object-fit: cover;
+  box-shadow: var(--shadow-print);
+  transform: translate(-50%, -44%) rotate(var(--turn, 0deg)) translateX(var(--shift, 0));
+  transition: transform var(--duration-spring) var(--ease-spring);
+}
+
+/* A print waits, unseen, until its picture is decoded. */
+.print[data-pending] {
+  visibility: hidden;
+}
+
+.print:nth-of-type(1) { --turn: -8deg; --shift: -22%; }
+.print:nth-of-type(2) { --turn: 7deg; --shift: 22%; }
+.print:nth-of-type(3) { --turn: 0deg; --shift: 0%; }
+.stack[data-count="1"] .print { --turn: -3deg; --shift: 0%; }
+.stack[data-count="2"] .print:nth-of-type(2) { --turn: 6deg; --shift: 14%; }
+
+/* Hovering a folder tile fans its prints out a little further. */
+:where([role="option"]:hover) .print:nth-of-type(1) { --turn: -12deg; --shift: -34%; }
+:where([role="option"]:hover) .print:nth-of-type(2) { --turn: 11deg; --shift: 34%; }
+:where([role="option"]:hover) .print:nth-of-type(3) { --shift: 0%; transform: translate(-50%, -50%) scale(1.04); }

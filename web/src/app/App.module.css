@@ -1,0 +1,109 @@
+.app {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.places {
+  position: absolute;
+  top: var(--chrome-inset);
+  bottom: var(--chrome-inset);
+  left: var(--chrome-inset);
+  z-index: var(--z-places);
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.places > * {
+  pointer-events: auto;
+}
+
+.bottom {
+  position: absolute;
+  bottom: var(--chrome-inset);
+  left: 50%;
+  z-index: var(--z-chrome);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--chrome-gap);
+  transform: translateX(-50%);
+}
+
+.empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(440px, calc(100% - 32px));
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.empty h1 {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+}
+
+.empty p {
+  color: var(--text-muted);
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+}
+
+.failure {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-failure);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: var(--board);
+  text-align: center;
+}
+
+.failure h1 {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+}
+
+.failure p {
+  max-width: 48ch;
+  color: var(--text-muted);
+}
+
+/* Phones: the panel covers the top of the board until it is closed. */
+@media (width < 720px) {
+  .places {
+    right: var(--chrome-inset);
+    bottom: auto;
+    height: calc(100% - 2 * var(--chrome-inset) - var(--chrome-height) - var(--chrome-gap));
+  }
+
+  .places > * {
+    width: 100%;
+  }
+}

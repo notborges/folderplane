@@ -1,0 +1,54 @@
+@layer foundation {
+  .group {
+    --option: var(--control-lg);
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    padding: 2px;
+    border-radius: var(--radius-md);
+    background: var(--field);
+  }
+
+  .group[data-text] {
+    --option: 56px;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  /* The pressed option's backing slides between options instead of jumping. Its corners sit 2px inside the group's. */
+  .indicator {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: var(--option);
+    height: var(--control-sm);
+    border-radius: var(--radius-sm);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow-raised);
+    transform: translateX(calc(var(--index) * var(--option)));
+    transition: transform var(--duration-spring) var(--ease-spring);
+  }
+
+  .option {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--option);
+    height: var(--control-sm);
+    border-radius: var(--radius-sm);
+    color: var(--text-faint);
+    transition: color var(--duration-normal);
+  }
+
+  .option:hover:not(:disabled) {
+    color: var(--text);
+  }
+
+  .option[aria-pressed="true"] {
+    color: var(--text);
+  }
+
+  .option:disabled:not([aria-pressed="true"]) {
+    opacity: 0.4;
+  }
+}

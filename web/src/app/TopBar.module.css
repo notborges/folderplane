@@ -1,0 +1,140 @@
+.bar {
+  position: absolute;
+  top: var(--chrome-inset);
+  right: var(--chrome-inset);
+  left: var(--chrome-inset);
+  z-index: var(--z-chrome);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.bar > * {
+  pointer-events: auto;
+}
+.account { composes: bar from "../ui/chrome.module.css"; justify-self: end; max-width: 150px; overflow: hidden; }
+.account button { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.header {
+  composes: bar from "../ui/chrome.module.css";
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
+  padding-right: 14px;
+}
+
+/* Shared by the top bar and the places panel header. */
+.brand {
+  display: block;
+  flex: none;
+  width: var(--control-lg);
+  height: var(--control-lg);
+  margin-left: 4px;
+}
+
+.board {
+  composes: truncate from "../ui/text.module.css";
+  margin-left: 6px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.save {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+}
+
+.saveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  opacity: 0.7;
+  transition: background-color var(--duration-normal), transform var(--duration-spring) var(--ease-spring);
+}
+
+/* While saving the dot breathes; when it lands it pops once. */
+.save[data-state="saving"] .saveDot,
+.save[data-state="unsaved"] .saveDot {
+  background: var(--text-faint);
+  animation: breathe var(--duration-breathe) var(--ease-in-out) infinite;
+}
+
+@keyframes breathe {
+  50% { transform: scale(0.6); opacity: 0.4; }
+}
+
+.save[data-state="error"] {
+  color: var(--danger);
+}
+
+.save[data-state="error"] .saveDot {
+  background: var(--danger);
+}
+
+/* Saving happens constantly as the board changes; only a failure needs words. */
+.save:not([data-state="error"]) .saveLabel {
+  display: none;
+}
+
+.search {
+  composes: surface from "../ui/chrome.module.css";
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(380px, 36vw);
+  height: var(--chrome-height);
+  padding: 0 10px 0 14px;
+  border-radius: var(--radius-pill);
+  color: var(--text-faint);
+  transition: color var(--duration-fast), transform var(--duration-spring) var(--ease-spring);
+}
+
+.search:active {
+  transform: scale(0.98);
+  transition-duration: var(--duration-press);
+}
+
+.search:hover {
+  color: var(--text-muted);
+}
+
+.searchLabel {
+  composes: truncate from "../ui/text.module.css";
+  flex: 1;
+  font-size: var(--text-sm);
+  text-align: left;
+}
+
+/* Round chips, 10px from the capsule's end as from its top and bottom. */
+.keys {
+  --kbd-radius: var(--radius-pill);
+  display: flex;
+  gap: 3px;
+}
+
+@media (width < 720px) {
+  .bar {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .search {
+    grid-row: 1;
+    grid-column: 2;
+    width: var(--chrome-height);
+    padding: 0;
+    justify-content: center;
+  }
+
+  .searchLabel,
+  .keys {
+    display: none;
+  }
+}

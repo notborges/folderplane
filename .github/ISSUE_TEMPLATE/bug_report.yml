@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a reproducible problem using disposable data.
+body:
+  - type: markdown
+    attributes:
+      value: "For security issues, read SECURITY.md. Keep credentials, private paths, filenames, and source contents out of this report."
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Explain what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal fixture or sanitized configuration where useful.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Commit or version, server OS, browser and version, local or container build, and filesystem type if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or screenshots
+      description: Include only the relevant excerpt after removing private data.

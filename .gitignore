@@ -1,0 +1,43 @@
+/bin/
+/.cache/
+/web/node_modules/
+/web/dist/
+/output/
+
+# Local working documents and agent context.
+AGENTS.md
+/PRODUCT.md
+/DESIGN.md
+/.impeccable/
+/research/
+/docs/acceptance.md
+/docs/code-audit.md
+/docs/licensing.md
+/docs/plan.md
+/docs/releasing.md
+/docs/roadmap.md
+/docs/testing.md
+
+# Keep machine configuration and credentials out of the public tree.
+.env
+.env.*
+!.env.example
+/filecanvas.yaml
+filecanvas.local*.yaml
+
+# App state and source-side recovery data are never fixtures.
+/.filecanvas-data/
+.filecanvas-trash/
+.filecanvas-stage/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+
+*.log
+.DS_Store

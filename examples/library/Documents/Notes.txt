@@ -1,0 +1,1 @@
+Sample document for browsing and window-management development.

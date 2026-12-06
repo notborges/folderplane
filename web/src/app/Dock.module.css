@@ -1,0 +1,18 @@
+/* The transfers tray opens above, centred on the dock. */
+.root {
+  position: relative;
+}
+
+.dock {
+  composes: bar from "../ui/chrome.module.css";
+}
+
+/* Phones: icons only. */
+@media (width < 560px) {
+  .button {
+    width: var(--chrome-control);
+    gap: 0;
+    padding: 0;
+    font-size: 0;
+  }
+}

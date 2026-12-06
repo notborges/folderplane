@@ -1,0 +1,194 @@
+.viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--board);
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+}
+
+/* Holding Space pans from anywhere, so the open hand wins over every object's own cursor. */
+.viewport[data-space-pan],
+.viewport[data-space-pan] * {
+  cursor: grab !important;
+}
+
+/* Holding Shift turns a drag on empty board into a marquee. */
+.viewport[data-marquee] [data-board-surface],
+.viewport[data-marquee][data-board-surface] {
+  cursor: crosshair;
+}
+
+/* Shift-drag alignment guides, a hairline on screen at any zoom. */
+.guide {
+  position: absolute;
+  z-index: var(--z-above-objects);
+  background: var(--guide);
+  pointer-events: none;
+}
+
+.guide[data-axis="x"] {
+  width: calc(1px / var(--zoom));
+  margin-left: calc(-0.5px / var(--zoom));
+}
+
+.guide[data-axis="y"] {
+  height: calc(1px / var(--zoom));
+  margin-top: calc(-0.5px / var(--zoom));
+}
+
+/* A faint dot grid, scaled with the camera so position on the board reads at a glance. */
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--board-grid) 1px, transparent 1.25px);
+  pointer-events: none;
+  transition: opacity var(--duration-normal);
+}
+
+/*
+ * The camera's zoom, for things held at a constant size on screen. It isn't
+ * inherited: the board writes it onto each element that uses it (see
+ * zoomScale.ts).
+ */
+@property --zoom {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+.world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.world[data-moving] {
+  will-change: transform;
+}
+
+/* Objects take back the arrow; the open hand belongs to empty board, where a drag pans. */
+.slot {
+  position: absolute;
+  cursor: default;
+}
+
+/* A group's empty area is board too. */
+.slot [data-board-surface] {
+  cursor: grab;
+}
+
+/* New objects rise into place, a beat apart when several arrive together. */
+.entering {
+  composes: rise from "../ui/motion.module.css";
+  --rise-from: calc(12px / var(--zoom));
+  --rise-scale: 0.97;
+  --rise-delay: calc(var(--enter-index, 0) * var(--stagger));
+}
+
+.placeholder {
+  composes: corners from "./ObjectFrame.module.css";
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--line-soft);
+  background: var(--surface-sunken);
+}
+
+.marquee {
+  position: absolute;
+  z-index: var(--z-above-objects);
+  border: calc(1px / var(--zoom)) solid var(--selection-line);
+  background: var(--selection);
+  pointer-events: none;
+}
+
+/* Bottom-right navigator: one card with the overview above the zoom row. */
+
+.navigator {
+  composes: surface from "../ui/chrome.module.css";
+  --icon-button-size: var(--chrome-control);
+  --icon-button-radius: var(--radius-pill);
+  position: absolute;
+  right: var(--chrome-inset);
+  bottom: var(--chrome-inset);
+  z-index: var(--z-navigator);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+}
+
+/* 4px from the card's edge, so its corners are the card's minus 4. */
+.minimap {
+  display: block;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-sunken);
+  cursor: pointer;
+}
+
+.minimapObject {
+  fill: var(--line-strong);
+}
+
+.minimapObject[data-kind="folder"] {
+  fill: color-mix(in srgb, var(--type-folder) 45%, transparent);
+}
+
+.minimapObject[data-kind="file"] {
+  fill: color-mix(in srgb, var(--text-muted) 35%, transparent);
+}
+
+.minimapObject[data-kind="group"] {
+  fill: var(--group-fill);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.minimapObject[data-selected] {
+  fill: var(--accent);
+}
+
+.minimapView {
+  fill: color-mix(in srgb, var(--accent) 8%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1.25;
+}
+
+.zoomControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  height: var(--chrome-control);
+}
+
+.zoomValue {
+  composes: numeric from "../ui/text.module.css";
+  min-width: 48px;
+  height: var(--chrome-control);
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.zoomValue:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* Phones: the dock takes the bottom centre, so the zoom controls sit above it
+   and the overview is left out. */
+@media (width < 720px) {
+  .navigator {
+    bottom: calc(var(--chrome-inset) + var(--chrome-height) + var(--chrome-gap));
+  }
+
+  .minimap {
+    display: none;
+  }
+}

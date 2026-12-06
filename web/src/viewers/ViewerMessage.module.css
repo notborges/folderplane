@@ -1,0 +1,139 @@
+/*
+ * What a file is, when the browser can't show it. Small, a centred column
+ * with a one-line summary; with room, a card of facts beside a large icon.
+ */
+.message {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 20px;
+  overflow: auto;
+  container-type: size;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  text-align: center;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+}
+
+.icon svg {
+  width: 44px;
+  height: 44px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.name {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.summary {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.facts {
+  display: none;
+}
+
+.reason {
+  max-width: 36ch;
+  margin: 6px 0 0;
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.reveal {
+  display: none;
+}
+
+/* Given room: the icon large, and the facts as a list. */
+@container (width >= 480px) and (height >= 300px) {
+  .card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(20px, 4cqw, 36px);
+    width: min(100%, 560px);
+    text-align: left;
+  }
+
+  .icon svg {
+    width: clamp(88px, 14cqw, 128px);
+    height: clamp(88px, 14cqw, 128px);
+    filter: var(--media-icon-shadow);
+  }
+
+  .body {
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .name {
+    font-size: var(--text-xl);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .summary {
+    display: none;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 16px;
+    margin: 14px 0 0;
+    font-size: var(--text-sm);
+  }
+
+  .facts dt {
+    color: var(--text-muted);
+  }
+
+  .facts dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .reason {
+    order: 1;
+    margin-top: 12px;
+  }
+
+  .actions {
+    justify-content: flex-start;
+    margin-top: 18px;
+  }
+
+  .reveal {
+    display: inline-flex;
+  }
+}

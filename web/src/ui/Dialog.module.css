@@ -1,0 +1,36 @@
+@layer foundation {
+  .backdrop {
+    composes: fadeIn from "./motion.module.css";
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-palette);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: var(--scrim);
+    backdrop-filter: var(--scrim-blur);
+  }
+
+  .backdrop[data-placement="top"] {
+    align-items: flex-start;
+    padding-top: 12vh;
+  }
+
+  /* More opaque than other glass, so text stays legible over the board. */
+  .panel {
+    composes: popover from "./chrome.module.css";
+    composes: rise from "./motion.module.css";
+    --rise-from: -12px;
+    --rise-scale: 0.97;
+    --rise-duration: var(--duration-spring-quick);
+    display: flex;
+    flex-direction: column;
+    width: min(620px, 100%);
+    max-height: min(560px, calc(100dvh - 32px));
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--surface-overlay);
+    outline: none;
+  }
+}

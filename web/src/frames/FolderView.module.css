@@ -1,0 +1,154 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: var(--chrome-height);
+  padding: 0 6px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.navigation {
+  display: flex;
+  flex: none;
+}
+
+@container object (width < 460px) {
+  .navigation > :nth-child(2) {
+    display: none;
+  }
+}
+
+.filter {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  width: 168px;
+  height: var(--control-md);
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--field);
+  color: var(--text-faint);
+  transition: width var(--duration-normal) var(--ease-out);
+}
+
+.filter:focus-within {
+  border-color: var(--focus-ring);
+  color: var(--text-muted);
+}
+
+.filter input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: var(--text-sm);
+  outline: none;
+}
+
+.filter input::placeholder {
+  color: var(--text-faint);
+}
+
+.filter input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* Narrow frames fold the filter to an icon until it is used. */
+@container object (width < 560px) {
+  .filter {
+    width: 30px;
+    cursor: text;
+  }
+
+  .filter:focus-within,
+  .filter[data-active] {
+    width: 128px;
+  }
+}
+
+.content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  outline: none;
+  overscroll-behavior: contain;
+  padding-top: 2px;
+}
+
+.marquee {
+  position: absolute;
+  z-index: 2;
+  border: 1px solid var(--selection-line);
+  border-radius: var(--radius-2xs);
+  background: var(--selection);
+  pointer-events: none;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  margin: 0;
+  padding: 24px;
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.message p {
+  max-width: 36ch;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.messageActions {
+  display: flex;
+  gap: 6px;
+}
+
+.status {
+  composes: numeric from "../ui/text.module.css";
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--control-md);
+  padding: 0 12px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.status > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statusEnd {
+  display: flex;
+  gap: 10px;
+}
+
+.readOnly {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

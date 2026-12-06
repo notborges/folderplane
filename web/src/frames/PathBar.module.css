@@ -1,0 +1,54 @@
+.bar {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  height: var(--control-sm);
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  cursor: text;
+}
+
+/* The empty end of the bar is where a path can be typed. */
+.bar:hover {
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+
+.separator {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.crumb {
+  composes: truncate from "../ui/text.module.css";
+  cursor: pointer;
+  max-width: 180px;
+  height: var(--control-sm);
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.crumb:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* A folder that files dragged over it would move into. */
+.crumb[data-drop-target] {
+  background: var(--accent);
+  color: var(--accent-on);
+}
+
+.crumb[aria-current="page"] {
+  flex-shrink: 0;
+  max-width: 240px;
+  color: var(--text);
+  font-weight: var(--weight-semibold);
+}
+
+/* Earlier crumbs give up their space first. */
+.crumb:not([aria-current]) {
+  flex-shrink: 1;
+}

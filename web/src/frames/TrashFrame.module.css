@@ -1,0 +1,179 @@
+/* The same anatomy as a folder frame: toolbar, column header, rows, status. */
+.view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: var(--chrome-height);
+  padding: 0 6px 0 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.heading {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.heading svg {
+  color: var(--text-muted);
+}
+
+.header,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 150px) 96px 64px;
+  align-items: center;
+  column-gap: 12px;
+  padding: 0 12px 0 10px;
+}
+
+.header {
+  flex: none;
+  height: var(--control-md);
+  margin: 0 4px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+}
+
+.content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 2px 4px 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+}
+
+.row {
+  height: 30px;
+  border-radius: var(--radius-sm);
+}
+
+.row[data-stripe] {
+  background: color-mix(in oklch, var(--line-soft) 50%, transparent);
+}
+
+.row:hover {
+  background: var(--hover);
+}
+
+.row[aria-selected="true"] {
+  background: var(--selection);
+}
+
+.nameCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.name {
+  composes: truncate from "../ui/text.module.css";
+}
+
+.fromCell,
+.whenCell,
+.sizeCell {
+  composes: truncate from "../ui/text.module.css";
+  composes: numeric from "../ui/text.module.css";
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.header .fromCell,
+.header .whenCell,
+.header .sizeCell {
+  color: inherit;
+  font-size: inherit;
+}
+
+.sizeCell {
+  text-align: right;
+}
+
+@container object (width < 520px) {
+  .header,
+  .row {
+    grid-template-columns: minmax(0, 1fr) 96px;
+  }
+
+  .fromCell,
+  .sizeCell {
+    display: none;
+  }
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  margin: 0;
+  padding: 24px;
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.message p {
+  max-width: 38ch;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.status {
+  composes: numeric from "../ui/text.module.css";
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: var(--control-md);
+  padding: 0 12px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.status > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Map-level text is sized for the screen, not the world, as in FolderOverview. */
+.overview {
+  composes: map from "./FolderOverview.module.css";
+  background: var(--surface-sunken);
+}
+
+.overviewIcon {
+  composes: mapIcon from "./FolderOverview.module.css";
+  color: var(--text-muted);
+}
+
+.overviewTitle {
+  composes: mapTitle from "./FolderOverview.module.css";
+}
+
+.overviewCount {
+  composes: mapCount from "./FolderOverview.module.css";
+}

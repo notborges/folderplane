@@ -1,0 +1,124 @@
+/* A file dialog's shape: sources beside the folder they open. */
+.body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 180px minmax(0, 1fr);
+  min-height: 320px;
+}
+
+.sources {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px;
+  border-right: 1px solid var(--line-soft);
+  background: var(--surface-sunken);
+}
+
+.source {
+  composes: row from "../ui/list.module.css";
+  color: var(--text-muted);
+}
+
+.source:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.source[aria-current] {
+  background: var(--pressed);
+  color: var(--text);
+  font-weight: var(--weight-medium);
+}
+
+.source[aria-current] svg {
+  color: var(--accent-text);
+}
+
+.source:disabled {
+  color: var(--text-faint);
+}
+
+.sourceName {
+  composes: label from "../ui/list.module.css";
+}
+
+.folder {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.list {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 4px;
+  overflow-y: auto;
+  outline: none;
+}
+
+.row {
+  position: absolute;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: var(--text-md);
+}
+
+.row:hover {
+  background: var(--hover);
+}
+
+.row[aria-selected="true"] {
+  background: var(--selection);
+}
+
+.list:focus-visible .row[aria-selected="true"] {
+  box-shadow: inset 0 0 0 1px var(--focus-ring);
+}
+
+.row[aria-disabled="true"] {
+  color: var(--text-faint);
+}
+
+.row[aria-disabled="true"]:hover {
+  background: none;
+}
+
+.name {
+  composes: truncate from "../ui/text.module.css";
+  flex: 1;
+}
+
+.chevron {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.empty {
+  margin: 0;
+  padding: 32px 16px;
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.lock {
+  flex: none;
+  color: var(--text-faint);
+}

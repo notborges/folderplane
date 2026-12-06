@@ -1,0 +1,14 @@
+/* Progress as a ring: a track with the done share in accent. */
+.ring {
+  --progress: 0;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: conic-gradient(var(--ring-colour, var(--accent)) calc(var(--progress) * 1turn), var(--line-strong) 0);
+  mask: radial-gradient(circle, transparent 5px, currentColor 5.5px);
+}
+
+.ring[data-tone="waiting"] {
+  --ring-colour: var(--warning);
+}

@@ -1,0 +1,46 @@
+.error {
+  display: grid;
+  height: 100%;
+  margin: 0;
+  padding: 20px;
+  place-items: center;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.overview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  background: var(--surface-sunken);
+}
+
+.overview[data-detail="map"] {
+  /* The glyph is inside FilePreview, out of the board's reach, so it gets the size as an inherited value. */
+  --glyph-size: min(calc(28px / var(--zoom)), 40cqw, 40cqh);
+  padding: 12px;
+}
+
+.overview > :first-child {
+  flex: 1;
+  min-height: 0;
+}
+
+.mapName {
+  composes: truncate from "../ui/text.module.css";
+  flex: none;
+  max-width: 100%;
+  color: var(--text);
+  font-size: min(calc(var(--text-md) / var(--zoom)), 14cqw);
+  font-weight: var(--weight-semibold);
+}
+
+/* Keep the type glyph a readable size on screen however far out the board is. */
+.overview[data-detail="map"] svg[data-category] {
+  width: var(--glyph-size);
+  height: var(--glyph-size);
+}

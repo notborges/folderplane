@@ -1,0 +1,34 @@
+/* Floats over the file, so it gets a solid backing and only shows on hover. */
+.plate {
+  composes: plate from "../ui/chrome.module.css";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+}
+
+:hover > .plate,
+.plate:focus-within {
+  opacity: 1;
+}
+
+/* A segmented control sits flush in the plate rather than in its own well. */
+.plate > [role="group"] {
+  padding: 0;
+  background: none;
+}
+
+/* Fixed width, so the controls beside it don't shift as the number changes. */
+.readout {
+  composes: numeric from "../ui/text.module.css";
+  min-width: 52px;
+  justify-content: center;
+}

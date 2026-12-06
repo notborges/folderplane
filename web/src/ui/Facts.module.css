@@ -1,0 +1,24 @@
+@layer foundation {
+  .facts {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 8px 14px;
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+
+  .fact {
+    display: contents;
+  }
+
+  .fact dt {
+    color: var(--text-faint);
+    text-align: right;
+  }
+
+  .fact dd {
+    margin: 0;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+}

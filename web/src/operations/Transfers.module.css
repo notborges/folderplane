@@ -1,0 +1,192 @@
+/* A dock control: a capsule 4px in from the bar, like the dock's buttons. */
+.button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: var(--chrome-control);
+  padding: 0 12px 0 9px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background-color var(--duration-fast);
+}
+
+.button:hover,
+.button[aria-expanded="true"] {
+  background: var(--pressed);
+}
+
+.detail {
+  color: var(--text-muted);
+  font-weight: var(--weight-regular);
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warning);
+}
+
+.dot[data-tone="danger"] {
+  background: var(--danger);
+}
+
+.check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--success);
+  color: var(--board);
+}
+
+/* Opens above the dock, centred on it. */
+.tray {
+  composes: popover from "../ui/chrome.module.css";
+  composes: rise from "../ui/motion.module.css";
+  --rise-from: 8px;
+  position: absolute;
+  bottom: calc(100% + var(--chrome-gap));
+  left: 50%;
+  width: min(400px, calc(100vw - 2 * var(--chrome-inset)));
+  max-height: min(460px, 60vh);
+  padding: 5px;
+  overflow-y: auto;
+  translate: -50% 0;
+  overscroll-behavior: contain;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--control-lg);
+  margin-bottom: 2px;
+  padding: 0 4px 0 9px;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.empty {
+  margin: 0;
+  padding: 14px 9px 16px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  column-gap: 10px;
+  align-items: start;
+  padding: 9px 5px 9px 9px;
+  border-radius: var(--radius-md);
+}
+
+.job + .job {
+  box-shadow: inset 0 1px 0 var(--line-soft);
+}
+
+/* Its button has edges of its own, so it sits as far in from the side as from the top. */
+.job[data-waiting] {
+  padding-right: 9px;
+  background: var(--hover);
+  box-shadow: none;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: calc(var(--text-sm) * var(--leading-snug));
+  color: var(--text-muted);
+}
+
+.icon[data-tone="success"] {
+  color: var(--success);
+}
+
+.icon[data-tone="danger"] {
+  color: var(--danger);
+}
+
+.text {
+  min-width: 0;
+}
+
+.title {
+  composes: truncate from "../ui/text.module.css";
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.subtitle {
+  composes: truncate from "../ui/text.module.css";
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.warning {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--text-xs);
+}
+
+.bar {
+  height: 4px;
+  margin: 7px 0 4px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--line-strong);
+}
+
+.bar > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.bar[data-tone="waiting"] > i {
+  background: var(--warning);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.links {
+  display: flex;
+  gap: 2px;
+  margin: 3px 0 -3px -8px;
+}
+
+.links:empty {
+  display: none;
+}
+
+.link {
+  color: var(--accent-text);
+  font-weight: var(--weight-semibold);
+}

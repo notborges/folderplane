@@ -1,0 +1,68 @@
+.field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: var(--control-sm);
+  padding: 0 4px 0 8px;
+  border-radius: var(--radius-sm);
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--focus-ring);
+}
+
+.source {
+  composes: truncate from "../ui/text.module.css";
+  flex: none;
+  max-width: 40%;
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: none;
+  color: var(--text);
+  font-size: var(--text-sm);
+  outline: none;
+}
+
+.popup {
+  composes: popover from "../ui/chrome.module.css";
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 1;
+  padding: 4px;
+}
+
+.suggestion {
+  composes: row from "../ui/list.module.css";
+  cursor: pointer;
+  font-size: var(--text-sm);
+}
+
+.suggestion:hover,
+.suggestion[aria-selected="true"] {
+  background: var(--hover);
+}
+
+.suggestion[aria-selected="true"] {
+  background: var(--selection);
+}
+
+.name {
+  composes: label from "../ui/list.module.css";
+}
+
+.problem {
+  margin: 0;
+  padding: 6px 8px;
+  color: var(--danger);
+  font-size: var(--text-sm);
+}

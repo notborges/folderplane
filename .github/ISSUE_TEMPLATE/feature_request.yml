@@ -1,0 +1,17 @@
+name: Feature proposal
+description: Describe a use case and the behavior that would help.
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Explain the task and what makes it difficult today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Include alternatives or a workaround you have tried.
+    validations:
+      required: true
