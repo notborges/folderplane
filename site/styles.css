@@ -1,6 +1,9 @@
 /* Folderplane site. Colours and type follow the app's own tokens (web/src/styles/tokens.css). */
 
 :root {
+  --tip-bg: #efefe9;
+  --tip-ink: #161716;
+  --tip-ink-2: #6b6c66;
   color-scheme: dark;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   --font-code: ui-monospace, /* taste-skill-ignore: code blocks only */ "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
@@ -44,6 +47,9 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     color-scheme: light;
+    --tip-bg: #1d1e1c;
+    --tip-ink: #f1f1ec;
+    --tip-ink-2: #9c9d96;
     --bg: #f2f2f4;
     --bg-2: #e8e8ec;
     --tile: #ffffff;
@@ -138,6 +144,12 @@ h1, h2 {
 .maker:hover { color: var(--ink); }
 .mosi { display: inline-block; height: 14px; width: auto; margin-left: 1px; vertical-align: -1px; fill: currentColor; }
 .mosi .dot { fill: var(--accent); }
+.maker { position: relative; }
+.maker .tip { position: absolute; top: calc(100% + 10px); left: 50%; z-index: 10; width: max-content; max-width: 260px; padding: 6px 9px; border-radius: 7px; font-size: 12px; line-height: 1.35; white-space: normal; text-align: left; color: var(--tip-ink); background: var(--tip-bg); box-shadow: 0 6px 18px -6px rgb(0 0 0 / .35), 0 0 0 .5px rgb(0 0 0 / .2); opacity: 0; pointer-events: none; translate: -50% -3px; transition: opacity 120ms ease, translate 160ms ease; }
+.maker:hover .tip, .maker:focus-visible .tip { opacity: 1; translate: -50% 0; transition-delay: 450ms; }
+.maker .tip::after { content: ""; position: absolute; top: -3px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 1.5px; background: inherit; transform: rotate(45deg); }
+.maker .tip b { display: block; font-weight: 600; color: var(--tip-ink); }
+.maker .tip span { display: block; margin-top: 2px; color: var(--tip-ink-2); }
 .hero-copy {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
